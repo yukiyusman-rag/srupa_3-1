@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kuis Interaktif Seni Rupa Kelas 3 — ASSAS Ganjil 2026/2027</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & Fredoka untuk sentuhan buku gambar artistik yang ramah anak -->
+  <!-- Google Fonts: Plus Jakarta Sans & Fredoka untuk tampilan buku gambar artistik yang ramah anak -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -38,12 +38,12 @@
     };
   </script>
 
-  <!-- KaTeX CDN untuk notasi matematika/ukuran/skala -->
+  <!-- KaTeX CDN untuk rendering notasi matematika/skala/ukuran -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
-  <!-- Chart.js CDN untuk grafik/diagram rekap hasil & stimulus -->
+  <!-- Chart.js CDN untuk grafik capaian belajar -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
   <style>
@@ -67,20 +67,27 @@
       border: 2px dashed #fdba74;
     }
 
-    /* Custom scrollbar ringan */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    /* Auto-hiding scrollbar pada sidebar navigasi */
+    .sidebar-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
     }
-    ::-webkit-scrollbar-track {
-      background: #f8fafc;
+    .sidebar-scroll:hover {
+      scrollbar-color: #cbd5e1 transparent;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: transparent;
       border-radius: 999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+    .sidebar-scroll:hover::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
     }
 
     @keyframes fadeSlide {
@@ -201,8 +208,8 @@
   <!-- KONTEN UTAMA -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
-    <!-- KOLOM KIRI: NAVIGASI NOMOR SOAL & RINGKASAN BAB (3 Kolom di Desktop) -->
-    <aside class="lg:col-span-3 space-y-3 lg:sticky lg:top-28">
+    <!-- KOLOM KIRI: NAVIGASI NOMOR SOAL & RINGKASAN BAB -->
+    <aside class="lg:col-span-3 space-y-3 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto sidebar-scroll pr-0.5">
       <!-- Kartu Navigasi Nomor -->
       <div class="sketchbook-card rounded-2xl p-3.5">
         <div class="flex items-center justify-between mb-2.5">
@@ -243,7 +250,7 @@
         </button>
       </div>
 
-      <!-- Tombol Buka Tutor AI (Mobile & Desktop) -->
+      <!-- Tombol Buka Tutor AI -->
       <div class="sketchbook-card rounded-2xl p-3.5 bg-gradient-to-br from-indigo-50/80 via-white to-orange-50/70 border-indigo-100">
         <div class="flex items-center gap-2.5 mb-2">
           <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-base shadow-sm">
@@ -260,7 +267,7 @@
       </div>
     </aside>
 
-    <!-- KOLOM TENGAH: AREA SOAL UTAMA ATAU HASIL AKHIR (9 Kolom di Desktop) -->
+    <!-- KOLOM TENGAH: AREA SOAL UTAMA ATAU HASIL AKHIR -->
     <section class="lg:col-span-9 space-y-4">
       <!-- Container Soal Aktif -->
       <div id="quiz-workspace" class="sketchbook-card rounded-3xl p-4 sm:p-6 animate-fade-slide">
@@ -317,7 +324,7 @@
         </div>
       </div>
 
-      <!-- Container Halaman Rekap Hasil Akhir (Muncul saat tombol selesai diklik atau waktu ujian habis) -->
+      <!-- Container Halaman Rekap Hasil Akhir -->
       <div id="results-workspace" class="hidden sketchbook-card rounded-3xl p-4 sm:p-6 space-y-6 animate-fade-slide">
         <!-- Ringkasan Skor -->
         <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-100">
@@ -648,7 +655,7 @@
             <!-- Objek mini di pojok kiri bawah -->
             <circle cx="88" cy="122" r="5" fill="#fb923c" stroke="#7c2d12"/>
             <rect x="83" y="128" width="10" height="11" fill="#3b82f6"/>
-            <path d="M105 128 L135 110" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <path d="M105 128 L135 110" stroke="#ef4444" stroke-width="1.5"/>
             <text x="140" y="112" font-size="10" font-weight="bold" fill="#dc2626">Objek terlalu kecil di sudut kertas!</text>
           </svg>
         </div>
@@ -1153,7 +1160,7 @@
         ]
       },
 
-      // ==================== ISIAN SINGKAT (16 - 25) ====================
+      // ==================== ISIAN SINGKAT (16 - 25) - TANPA BOCORAN JAWABAN ====================
       {
         id: 16,
         type: 'isian',
@@ -1161,7 +1168,7 @@
         chapterName: 'Bab 1 • Menggambar Cerita',
         indicator: 'Murid dapat menuliskan tentang syarat cerita pada gambar agar mudah dipahami.',
         theory: 'Agar gambar cerita mudah dipahami orang lain, alur dan isi ceritanya harus jelas, runtut, dan sesuai dengan tema yang dipilih.',
-        question: 'Agar gambar cerita mudah dipahami oleh orang yang melihatnya, alur dan isi cerita pada gambar harus dibuat secara <strong>...</strong> (jelas / runtut).',
+        question: 'Agar gambar cerita mudah dipahami oleh orang yang melihatnya, alur dan isi cerita pada gambar harus dibuat secara <strong>....</strong>',
         acceptedAnswers: ['jelas', 'runtut', 'jelas dan runtut', 'sesuai tema', 'berurutan', 'teratur'],
         sampleAnswer: 'jelas dan runtut',
         explanation: 'Cerita pada gambar harus jelas (adegan dan ekspresi tokoh mudah dikenali) serta runtut/sesuai tema agar pesan tersampaikan dengan baik.'
@@ -1173,7 +1180,7 @@
         chapterName: 'Bab 1 • Komposisi Gambar',
         indicator: 'Murid dapat menuliskan tentang susunan objek agar terlihat rapi.',
         theory: 'Susunan atau tata letak objek-objek gambar pada bidang kertas agar terlihat rapi, harmonis, dan seimbang disebut komposisi.',
-        question: 'Susunan atau tata letak objek-objek pada bidang gambar agar terlihat rapi, harmonis, dan enak dipandang disebut <strong>...</strong>',
+        question: 'Susunan atau tata letak objek-objek pada bidang gambar agar terlihat rapi, harmonis, dan enak dipandang disebut <strong>....</strong>',
         acceptedAnswers: ['komposisi', 'komposisi seimbang', 'tata letak'],
         sampleAnswer: 'komposisi (komposisi seimbang)',
         explanation: 'Komposisi adalah cara menyusun dan mengatur objek gambar di atas bidang kertas agar tampak rapi dan seimbang.'
@@ -1185,7 +1192,7 @@
         chapterName: 'Bab 2 • Tekstur & Pewarnaan',
         indicator: 'Murid dapat menuliskan tentang tekstur yang hanya bisa dilihat.',
         theory: 'Tekstur semu (tekstur maya) adalah tekstur yang terlihat seolah-olah kasar atau berpola oleh mata, tetapi saat diraba permukaannya tetap rata dan halus.',
-        question: 'Jenis tekstur yang hanya dapat dilihat kesannya oleh mata, namun saat diraba permukaannya tetap terasa rata atau halus disebut tekstur <strong>...</strong>',
+        question: 'Jenis tekstur yang hanya dapat dilihat kesannya oleh mata, namun saat diraba permukaannya tetap terasa rata atau halus disebut tekstur <strong>....</strong>',
         acceptedAnswers: ['semu', 'tekstur semu', 'maya', 'tekstur maya'],
         sampleAnswer: 'semu (tekstur semu)',
         explanation: 'Tekstur semu hanya tampak secara visual (misalnya gambar kulit kayu di kertas), tetapi jika disentuh tetap rata seperti kertas.'
@@ -1197,7 +1204,7 @@
         chapterName: 'Bab 1 • Menggambar Cerita',
         indicator: 'Murid dapat menuliskan tentang jenis garis sketsa agar mudah diperbaiki.',
         theory: 'Saat membuat sketsa awal dengan pensil, kita harus menggunakan garis tipis (tipis-tipis) agar mudah dihapus dan diperbaiki tanpa merusak atau mengotori kertas.',
-        question: 'Saat membuat sketsa awal gambar cerita menggunakan pensil, sebaiknya kita menggambar dengan jenis garis yang <strong>...</strong> agar mudah dihapus dan diperbaiki.',
+        question: 'Saat membuat sketsa awal gambar cerita menggunakan pensil, sebaiknya kita menggambar dengan jenis garis yang <strong>....</strong> agar mudah dihapus dan diperbaiki.',
         acceptedAnswers: ['tipis', 'garis tipis', 'tipis-tipis', 'halus', 'lembut'],
         sampleAnswer: 'tipis (garis tipis)',
         explanation: 'Garis sketsa yang tipis tidak meninggalkan bekas dalam pada kertas sehingga sangat mudah dihapus apabila terjadi kesalahan bentuk.'
@@ -1209,7 +1216,7 @@
         chapterName: 'Bab 1 • Komposisi Gambar',
         indicator: 'Murid dapat menuliskan tentang sebutan lain latar belakang.',
         theory: 'Dalam istilah seni rupa, bagian paling belakang pada gambar pemandangan atau gambar cerita (seperti langit, gunung jauh, atau awan) disebut latar belakang atau background.',
-        question: 'Dalam istilah seni rupa, sebutan lain untuk bagian <strong>latar belakang</strong> pada sebuah gambar adalah <strong>...</strong>',
+        question: 'Dalam istilah seni rupa, sebutan lain untuk bagian <strong>latar belakang</strong> pada sebuah gambar adalah <strong>....</strong>',
         acceptedAnswers: ['background', 'back ground', 'latar jauh'],
         sampleAnswer: 'background',
         explanation: 'Latar belakang disebut juga <em>background</em>, sedangkan ruang depan disebut <em>foreground</em>.'
@@ -1221,7 +1228,7 @@
         chapterName: 'Bab 2 • Tekstur & Pewarnaan',
         indicator: 'Murid dapat menuliskan tentang rasa permukaan kayu saat diraba.',
         theory: 'Permukaan kulit batang kayu pohon memiliki alur, serat, dan tonjolan tidak rata sehingga terasa kasar saat diraba tangan.',
-        question: 'Ketika kita menyentuh dan meraba permukaan kulit batang kayu pohon secara langsung, permukaannya akan terasa <strong>...</strong>',
+        question: 'Ketika kita menyentuh dan meraba permukaan kulit batang kayu pohon secara langsung, permukaannya akan terasa <strong>....</strong>',
         acceptedAnswers: ['kasar', 'tidak rata', 'kasar dan tidak rata'],
         sampleAnswer: 'kasar',
         explanation: 'Kulit batang kayu memiliki serat dan lekukan alami yang bertekstur kasar.'
@@ -1233,7 +1240,7 @@
         chapterName: 'Bab 2 • Tekstur & Pewarnaan',
         indicator: 'Murid dapat menuliskan tentang teknik menggambar banyak titik untuk tekstur.',
         theory: 'Teknik menggambar dengan menyusun banyak titik-titik kecil secara rapat maupun renggang untuk membentuk gelap terang dan tekstur semu disebut teknik pointilis (titik).',
-        question: 'Teknik menggambar dengan cara membuat kumpulan banyak titik untuk membentuk kesan tekstur semu disebut teknik <strong>...</strong>',
+        question: 'Teknik menggambar dengan cara membuat kumpulan banyak titik untuk membentuk kesan tekstur semu disebut teknik <strong>....</strong>',
         acceptedAnswers: ['pointilis', 'titik', 'titik-titik', 'teknik titik', 'teknik pointilis'],
         sampleAnswer: 'pointilis (teknik titik)',
         explanation: 'Teknik pointilis memanfaatkan kerapatan titik-titik untuk menciptakan kesan permukaan kasar, bayangan, atau tekstur benda.'
@@ -1245,7 +1252,7 @@
         chapterName: 'Bab 1 • Menggambar Cerita',
         indicator: 'Murid dapat menuliskan tentang alat utama menggambar cerita.',
         theory: 'Alat utama yang digunakan untuk membuat rancangan/sketsa gambar cerita di atas kertas adalah pensil (beserta kertas gambar dan penghapus).',
-        question: 'Alat tulis utama yang paling penting digunakan untuk membuat sketsa awal saat menggambar cerita di atas kertas adalah <strong>...</strong>',
+        question: 'Alat tulis utama yang paling penting digunakan untuk membuat sketsa awal saat menggambar cerita di atas kertas adalah <strong>....</strong>',
         acceptedAnswers: ['pensil', 'pensil gambar', 'pensil dan kertas', 'kertas dan pensil'],
         sampleAnswer: 'pensil',
         explanation: 'Pensil merupakan alat utama menggambar sketsa karena goresannya dapat diatur ketebalannya dan mudah dihapus jika salah.'
@@ -1257,7 +1264,7 @@
         chapterName: 'Bab 1 • Komposisi Gambar',
         indicator: 'Murid dapat menuliskan tentang manfaat komposisi seimbang.',
         theory: 'Manfaat komposisi seimbang adalah membuat hasil gambar tampak rapi, harmonis, proporsional, tidak berat sebelah, dan indah/nyaman dipandang.',
-        question: 'Salah satu manfaat menerapkan <strong>komposisi seimbang</strong> pada gambar cerita adalah agar gambar terlihat rapi, harmonis, dan <strong>...</strong> dipandang.',
+        question: 'Salah satu manfaat menerapkan <strong>komposisi seimbang</strong> pada gambar cerita adalah agar gambar terlihat rapi, harmonis, dan <strong>....</strong> dipandang.',
         acceptedAnswers: ['indah', 'nyaman', 'enak', 'menarik', 'bagus', 'serasi'],
         sampleAnswer: 'indah / nyaman / enak dipandang',
         explanation: 'Komposisi seimbang menjaga keharmonisan tata letak sehingga gambar tampak rapi, indah, dan nyaman dipandang mata.'
@@ -1269,7 +1276,7 @@
         chapterName: 'Bab 2 • Tekstur & Pewarnaan',
         indicator: 'Murid dapat menuliskan tentang cara menempel bahan membuat tekstur nyata.',
         theory: 'Untuk membuat karya bertekstur nyata (seperti kolase dari biji-bijian, pasir, atau daun kering), bahan-bahan tersebut ditempelkan ke kertas menggunakan lem.',
-        question: 'Agar bahan-bahan alami seperti pasir, biji-bijian, atau daun kering dapat menempel kuat saat membuat karya tekstur nyata, kita merekatkannya menggunakan <strong>...</strong>',
+        question: 'Agar bahan-bahan alami seperti pasir, biji-bijian, atau daun kering dapat menempel kuat saat membuat karya tekstur nyata, kita merekatkannya menggunakan <strong>....</strong>',
         acceptedAnswers: ['lem', 'perekat', 'lem kertas', 'lem kayu', 'mengelem'],
         sampleAnswer: 'lem',
         explanation: 'Bahan pembuat tekstur nyata direkatkan di atas bidang gambar menggunakan lem (perekat) agar tidak mudah lepas.'
@@ -1355,7 +1362,7 @@
         rubric: [
           'Menjelaskan cara membuat tekstur batang kayu menggunakan garis-garis lengkung, garis vertikal/memanjang, atau teknik arsir menyerupai kulit kayu.',
           'Menjelaskan cara membuat tekstur daun pohon menggunakan teknik titik-titik (pointilis), goresan lengkung kecil, atau paduan warna hijau tua-muda.',
-          'Menyebutkan alat gambar yang digunakan (seperti pensil, krayon, pensil warna, atau spidol).'
+          'Menyebutkan penggunaan alat gambar yang digunakan (seperti pensil, krayon, pensil warna, atau spidol).'
         ]
       }
     ];
@@ -1705,7 +1712,7 @@
         ]
       },
 
-      // Isian 16-25 (Variasi baru)
+      // Isian 16-25 (Variasi baru - TANPA BOCORAN JAWABAN)
       {
         id: 16,
         type: 'isian',
@@ -1713,7 +1720,7 @@
         chapterName: 'Bab 1 • Menggambar Cerita',
         indicator: 'Murid dapat menuliskan tentang syarat cerita pada gambar agar mudah dipahami.',
         theory: 'Gambar cerita yang baik memiliki alur yang jelas, runtut, dan sesuai tema agar pembaca langsung mengerti.',
-        question: 'Syarat utama isi cerita pada gambar agar tidak membingungkan dan mudah dipahami pengamat adalah ceritanya harus <strong>...</strong> (jelas / runtut).',
+        question: 'Syarat utama isi cerita pada gambar agar tidak membingungkan dan mudah dipahami pengamat adalah ceritanya harus <strong>....</strong>',
         acceptedAnswers: ['jelas', 'runtut', 'jelas dan runtut', 'sesuai tema', 'berurutan'],
         sampleAnswer: 'jelas dan runtut',
         explanation: 'Alur gambar yang jelas dan runtut memudahkan siapa pun memahami pesan cerita tanpa salah tafsir.'
@@ -1725,9 +1732,9 @@
         chapterName: 'Bab 1 • Komposisi Gambar',
         indicator: 'Murid dapat menuliskan tentang susunan objek agar terlihat rapi.',
         theory: 'Komposisi mengatur letak setiap elemen gambar agar tersusun rapi dan proporsional.',
-        question: 'Agar gambar pemandangan atau gambar cerita terlihat rapi dan tidak berantakan, kita harus mengatur <strong>...</strong> (susunan objek) dengan baik.',
-        acceptedAnswers: ['komposisi', 'komposisi seimbang', 'tata letak'],
-        sampleAnswer: 'komposisi',
+        question: 'Agar gambar pemandangan atau gambar cerita terlihat rapi dan tidak berantakan, kita harus mengatur <strong>....</strong> objek dengan baik.',
+        acceptedAnswers: ['komposisi', 'komposisi seimbang', 'tata letak', 'susunan'],
+        sampleAnswer: 'komposisi (tata letak)',
         explanation: 'Komposisi adalah susunan atau tata letak objek-objek dalam bidang gambar.'
       },
       {
@@ -1737,7 +1744,7 @@
         chapterName: 'Bab 2 • Tekstur & Pewarnaan',
         indicator: 'Murid dapat menuliskan tentang tekstur yang hanya bisa dilihat.',
         theory: 'Tekstur semu hanya memberikan kesan permukaan melalui penglihatan, sedangkan saat diraba tetap datar.',
-        question: 'Lukisan dinding batu bata di atas kertas gambar terasa licin saat disentuh, tetapi terlihat kasar saat dipandang. Tekstur seperti ini disebut tekstur <strong>...</strong>',
+        question: 'Lukisan dinding batu bata di atas kertas gambar terasa licin saat disentuh, tetapi terlihat kasar saat dipandang. Tekstur seperti ini disebut tekstur <strong>....</strong>',
         acceptedAnswers: ['semu', 'tekstur semu', 'maya', 'tekstur maya'],
         sampleAnswer: 'semu',
         explanation: 'Tekstur semu hanya dapat dilihat kesannya secara visual, tetapi tidak terasa kasar saat diraba.'
@@ -1749,7 +1756,7 @@
         chapterName: 'Bab 1 • Menggambar Cerita',
         indicator: 'Murid dapat menuliskan tentang jenis garis sketsa agar mudah diperbaiki.',
         theory: 'Sketsa dibuat dengan garis tipis agar mudah dihapus bila bentuk belum pas.',
-        question: 'Ketika membuat sketsa awal tokoh cerita, jangan menekan pensil terlalu keras, melainkan gunakan garis <strong>...</strong> agar mudah diperbaiki.',
+        question: 'Ketika membuat sketsa awal tokoh cerita, jangan menekan pensil terlalu keras, melainkan gunakan garis <strong>....</strong> agar mudah diperbaiki.',
         acceptedAnswers: ['tipis', 'garis tipis', 'tipis-tipis', 'halus'],
         sampleAnswer: 'tipis',
         explanation: 'Garis tipis mudah dihapus bersih sehingga kertas tidak kotor atau lecek.'
@@ -1761,7 +1768,7 @@
         chapterName: 'Bab 1 • Komposisi Gambar',
         indicator: 'Murid dapat menuliskan tentang sebutan lain latar belakang.',
         theory: 'Latar belakang dalam bahasa Inggris disebut background.',
-        question: 'Bagian gambar yang berada paling jauh di belakang tokoh utama (seperti gunung atau langit) disebut latar belakang atau <strong>...</strong>',
+        question: 'Bagian gambar yang berada paling jauh di belakang tokoh utama (seperti gunung atau langit) disebut latar belakang atau <strong>....</strong>',
         acceptedAnswers: ['background', 'back ground'],
         sampleAnswer: 'background',
         explanation: 'Background adalah sebutan lain untuk latar belakang gambar.'
@@ -1773,7 +1780,7 @@
         chapterName: 'Bab 2 • Tekstur & Pewarnaan',
         indicator: 'Murid dapat menuliskan tentang rasa permukaan kayu saat diraba.',
         theory: 'Kulit kayu pohon yang belum diamplas bertekstur kasar.',
-        question: 'Permukaan batang kayu pohon yang belum diamplas akan terasa <strong>...</strong> saat diraba dengan telapak tangan.',
+        question: 'Permukaan batang kayu pohon yang belum diamplas akan terasa <strong>....</strong> saat diraba dengan telapak tangan.',
         acceptedAnswers: ['kasar', 'tidak rata'],
         sampleAnswer: 'kasar',
         explanation: 'Batang kayu memiliki serat dan lekukan kulit pohon yang bertekstur kasar.'
@@ -1785,7 +1792,7 @@
         chapterName: 'Bab 2 • Tekstur & Pewarnaan',
         indicator: 'Murid dapat menuliskan tentang teknik menggambar banyak titik untuk tekstur.',
         theory: 'Teknik pointilis menggunakan kumpulan titik-titik untuk menciptakan kesan tekstur dan gelap terang.',
-        question: 'Membuat titik-titik rapat menggunakan spidol atau pena untuk menimbulkan kesan tekstur pasir pada gambar disebut teknik <strong>...</strong>',
+        question: 'Membuat titik-titik rapat menggunakan spidol atau pena untuk menimbulkan kesan tekstur pasir pada gambar disebut teknik <strong>....</strong>',
         acceptedAnswers: ['pointilis', 'titik', 'titik-titik', 'teknik titik', 'teknik pointilis'],
         sampleAnswer: 'pointilis (teknik titik)',
         explanation: 'Teknik pointilis (titik-titik) menghasilkan kesan permukaan berbintik seperti pasir atau daun.'
@@ -1797,7 +1804,7 @@
         chapterName: 'Bab 1 • Menggambar Cerita',
         indicator: 'Murid dapat menuliskan tentang alat utama menggambar cerita.',
         theory: 'Pensil adalah alat gambar utama untuk merancang sketsa sebelum diwarnai.',
-        question: 'Alat utama yang wajib disiapkan di atas meja untuk menggambar sketsa cerita pada buku gambar adalah <strong>...</strong>',
+        question: 'Alat utama yang wajib disiapkan di atas meja untuk menggambar sketsa cerita pada buku gambar adalah <strong>....</strong>',
         acceptedAnswers: ['pensil', 'pensil gambar', 'pensil dan penghapus'],
         sampleAnswer: 'pensil',
         explanation: 'Pensil digunakan sebagai alat utama membuat sketsa gambar cerita.'
@@ -1809,7 +1816,7 @@
         chapterName: 'Bab 1 • Komposisi Gambar',
         indicator: 'Murid dapat menuliskan tentang manfaat komposisi seimbang.',
         theory: 'Komposisi seimbang menjadikan hasil karya rapi, proporsional, dan enak dilihat.',
-        question: 'Manfaat mengatur ukuran dan letak benda secara seimbang pada gambar adalah supaya gambar terlihat rapi, serasi, dan <strong>...</strong> dilihat.',
+        question: 'Manfaat mengatur ukuran dan letak benda secara seimbang pada gambar adalah supaya gambar terlihat rapi, serasi, dan <strong>....</strong> dilihat.',
         acceptedAnswers: ['indah', 'nyaman', 'enak', 'menarik', 'bagus'],
         sampleAnswer: 'indah / nyaman / enak dilihat',
         explanation: 'Komposisi yang seimbang membuat gambar enak dan nyaman dilihat.'
@@ -1821,7 +1828,7 @@
         chapterName: 'Bab 2 • Tekstur & Pewarnaan',
         indicator: 'Murid dapat menuliskan tentang cara menempel bahan membuat tekstur nyata.',
         theory: 'Bahan pembuat tekstur nyata ditempelkan menggunakan lem.',
-        question: 'Untuk menempelkan biji jagung, kapas, atau pasir pada kertas saat membuat karya tekstur nyata, kita menggunakan bahan perekat berupa <strong>...</strong>',
+        question: 'Untuk menempelkan biji jagung, kapas, atau pasir pada kertas saat membuat karya tekstur nyata, kita menggunakan bahan perekat berupa <strong>....</strong>',
         acceptedAnswers: ['lem', 'perekat', 'lem kayu', 'lem kertas'],
         sampleAnswer: 'lem',
         explanation: 'Lem berfungsi merekatkan bahan bertekstur nyata di atas bidang gambar.'
@@ -1915,7 +1922,7 @@
     /*************************************************************************
      * 4. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
      *************************************************************************/
-    const STORAGE_KEY = 'seni_rupa_kls3_assas_2026_state_v1';
+    const STORAGE_KEY = 'seni_rupa_kls3_assas_2026_state_v2';
     const API_KEY_STORAGE = 'seni_rupa_gemini_api_key_v1';
 
     let appState = {
@@ -2024,10 +2031,8 @@
         }
       } catch (err) {
         if (err.message.includes('401') || err.message.includes('403')) throw err;
-        // Jika endpoint list models diblokir atau lambat, lanjutkan dengan daftar prioritas standar
       }
 
-      // Gabungkan model terdeteksi + fallback prioritas tanpa duplikat
       const ordered = [];
       for (const pref of PREFERRED_MODEL_ORDER) {
         const match = discovered.find(d => d === pref || d.startsWith(pref + '-'));
@@ -2073,7 +2078,7 @@
             const errBody = await response.text();
             lastError = `Model ${modelName} error (${response.status}): ${errBody.slice(0, 120)}`;
             if ([400, 404, 429, 500, 503].includes(response.status)) {
-              continue; // Coba kandidat model berikutnya
+              continue;
             }
             throw new Error(lastError);
           }
@@ -2119,7 +2124,6 @@
         renderCurrentQuestion();
       }
 
-      // Render KaTeX jika tersedia
       if (typeof renderMathInElement === 'function') {
         renderMathInElement(document.body, {
           delimiters: [
@@ -2236,7 +2240,6 @@
       const session = getActiveSession();
       const q = questions[session.currentIndex];
 
-      // Header kartu soal
       document.getElementById('q-number-badge').textContent = `Soal No. ${q.id} / ${questions.length}`;
       document.getElementById('q-type-badge').textContent =
         q.type === 'pg' ? 'Pilihan Ganda' : q.type === 'isian' ? 'Isian Singkat' : 'Uraian / Esai';
@@ -2245,7 +2248,6 @@
       document.getElementById('btn-prev').disabled = session.currentIndex === 0;
       document.getElementById('btn-next').disabled = session.currentIndex === questions.length - 1;
 
-      // Stimulus visual SVG
       const stimContainer = document.getElementById('q-stimulus-container');
       if (q.stimulus) {
         stimContainer.innerHTML = q.stimulus;
@@ -2255,10 +2257,8 @@
         stimContainer.classList.add('hidden');
       }
 
-      // Teks Soal
       document.getElementById('q-text').innerHTML = q.question;
 
-      // Area Jawaban
       const answerArea = document.getElementById('q-answer-area');
       const feedbackArea = document.getElementById('q-feedback-area');
       const indicatorBox = document.getElementById('q-indicator-theory-box');
@@ -2266,7 +2266,6 @@
       answerArea.innerHTML = '';
       feedbackArea.innerHTML = '';
       feedbackArea.classList.add('hidden');
-      // ATURAN KRUSIAL: Sembunyikan indikator sebelum soal dijawab/diperiksa!
       indicatorBox.classList.add('hidden');
 
       if (q.type === 'pg') {
@@ -2277,7 +2276,6 @@
         renderEsaiInput(q, session, answerArea);
       }
 
-      // Jika di Mode Latihan dan soal SUDAH dijawab/diperiksa, tampilkan feedback + indikator & teori
       if (appState.mode === 'practice' && session.checked[q.id]) {
         renderPracticeFeedbackAndIndicator(q, session);
       }
@@ -2414,7 +2412,6 @@
       const wrapper = document.createElement('div');
       wrapper.className = 'space-y-2.5';
 
-      // Bilah tombol simbol cepat
       const symbolBarHtml = symbols.map(sym => `
         <button type="button" onclick="insertSymbolToEssay(${q.id}, '${sym}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-800 font-mono text-xs font-bold border border-slate-200 transition">
           ${sym}
@@ -2571,7 +2568,6 @@
             </div>
           `;
         } else {
-          // Mode Penilaian Mandiri (Self-Assessment Checklist)
           const checkedRubric = evalData.checkedRubric || [];
           const rubricHtml = q.rubric.map((item, idx) => `
             <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-amber-200 cursor-pointer hover:bg-amber-50/50 text-xs sm:text-sm">
@@ -2818,7 +2814,6 @@ Kembalikan HANYA JSON valid dengan struktur persis berikut:
       const session = getActiveSession();
       const questions = getActiveQuestions();
 
-      // Tandai semua soal sebagai diperiksa saat melihat hasil akhir
       questions.forEach(q => {
         session.checked[q.id] = true;
         if (q.type === 'esai' && !session.essayEval[q.id]) {
@@ -2914,7 +2909,6 @@ Kembalikan HANYA JSON valid dengan struktur persis berikut:
       }
       document.getElementById('study-recommendation').textContent = recText;
 
-      // Render Chart.js
       const ctx = document.getElementById('chapterChart').getContext('2d');
       if (chapterChartInstance) chapterChartInstance.destroy();
       chapterChartInstance = new Chart(ctx, {
@@ -2941,7 +2935,6 @@ Kembalikan HANYA JSON valid dengan struktur persis berikut:
         }
       });
 
-      // Render rincian semua 30 soal beserta indikator & pembahasan
       const detailList = document.getElementById('results-detail-list');
       const letters = ['A', 'B', 'C', 'D'];
 
