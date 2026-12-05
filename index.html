@@ -1,0 +1,3290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif Seni Rupa Kelas 3 — ASSAS Ganjil 2026/2027</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Fredoka untuk sentuhan buku gambar artistik yang ramah anak -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'sans-serif'],
+          },
+          colors: {
+            terracotta: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#ea580c',
+              600: '#c2410c',
+              700: '#9a3412',
+            },
+            canvas: '#fdfbf7',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CDN untuk notasi matematika/ukuran/skala -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Chart.js CDN untuk grafik/diagram rekap hasil & stimulus -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* Latar kertas gambar halus */
+    body {
+      background-color: #fdfbf7;
+      background-image: radial-gradient(#e7e0d5 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1e293b;
+    }
+
+    /* Bingkai buku gambar & kanvas */
+    .sketchbook-card {
+      background: #ffffff;
+      border: 2px solid #f1e6d8;
+      box-shadow: 0 10px 25px -5px rgba(194, 65, 12, 0.06), 0 4px 10px -3px rgba(15, 23, 42, 0.04);
+    }
+
+    .art-frame {
+      background: linear-gradient(180deg, #fffaf3 0%, #ffffff 100%);
+      border: 2px dashed #fdba74;
+    }
+
+    /* Custom scrollbar ringan */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-200 selection:text-terracotta-700">
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- HEADER UTAMA -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Logo & Judul -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white shadow-md shrink-0">
+          <!-- Ikon Palet Lukis SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/>
+            <circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/>
+            <circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/>
+            <circle cx="14.5" cy="7.5" r="1.2" fill="currentColor"/>
+            <circle cx="16.5" cy="11.5" r="1.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-sm sm:text-lg text-slate-800 leading-tight">
+            Kuis Interaktif Seni Rupa Kelas 3 — ASSAS Ganjil 2026/2027
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+            Kurikulum Merdeka • 30 Soal Lengkap (15 PG, 10 Isian, 5 Esai)
+          </p>
+        </div>
+      </div>
+
+      <!-- Kontrol Mode, Salin, Unduh & Pengaturan -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Switcher Mode -->
+        <div class="inline-flex rounded-xl bg-orange-50 p-1 border border-orange-200/80">
+          <button id="btn-mode-practice" onclick="switchMode('practice')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-orange-500 text-white shadow-sm">
+            🎨 Mode Latihan
+          </button>
+          <button id="btn-mode-exam" onclick="switchMode('exam')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-orange-600">
+            ⏱️ Simulasi Ujian
+          </button>
+        </div>
+
+        <!-- Tombol Copy HTML -->
+        <button onclick="copyFullHTML()" title="Salin seluruh kode HTML ke clipboard" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition flex items-center gap-1">
+          <span>📋</span>
+          <span class="hidden md:inline">Copy HTML</span>
+        </button>
+
+        <!-- Tombol Unduh index.html -->
+        <button onclick="downloadFullHTML()" title="Unduh file index.html mandiri" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200 transition flex items-center gap-1">
+          <span>⬇️</span>
+          <span class="hidden md:inline">Unduh index.html</span>
+        </button>
+
+        <!-- Tombol Pengaturan API Key -->
+        <button onclick="openSettingsModal()" title="Pengaturan Gemini API Key" class="p-2 rounded-xl bg-white hover:bg-orange-50 text-slate-700 border border-slate-200 transition relative">
+          <span class="text-sm">⚙️</span>
+          <span id="api-status-dot" class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-slate-300 border-2 border-white"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bar Info Materi, Timer & Progres -->
+    <div class="bg-orange-50/70 border-t border-orange-100 px-3 sm:px-6 py-1.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 overflow-x-auto py-0.5">
+          <span class="font-semibold text-orange-800 shrink-0">Peta Bab:</span>
+          <button onclick="jumpToChapter(1)" class="px-2.5 py-0.5 rounded-full bg-white border border-orange-200 text-orange-700 hover:bg-orange-100 font-medium shrink-0 transition">
+            Bab 1: Menggambar Cerita & Komposisi
+          </button>
+          <button onclick="jumpToChapter(2)" class="px-2.5 py-0.5 rounded-full bg-white border border-teal-200 text-teal-700 hover:bg-teal-50 font-medium shrink-0 transition">
+            Bab 2: Tekstur & Teknik Pewarnaan
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 ml-auto">
+          <!-- Timer Ujian (Hanya tampil di mode simulasi ujian) -->
+          <div id="exam-timer-badge" class="hidden items-center gap-1.5 px-3 py-0.5 rounded-full bg-rose-600 text-white font-bold shadow-sm">
+            <span>⏳</span>
+            <span id="exam-timer-text">60:00</span>
+          </div>
+
+          <!-- Progres Bar Mini -->
+          <div class="flex items-center gap-2">
+            <span class="text-slate-600 font-medium">Terjawab: <strong id="progress-count" class="text-orange-700">0/30</strong></span>
+            <div class="w-20 sm:w-28 h-2 bg-orange-200/60 rounded-full overflow-hidden">
+              <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-orange-500 to-amber-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Tombol Reset -->
+          <button onclick="openResetModal()" class="text-rose-600 hover:text-rose-700 font-semibold underline decoration-rose-300">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+    <!-- KOLOM KIRI: NAVIGASI NOMOR SOAL & RINGKASAN BAB (3 Kolom di Desktop) -->
+    <aside class="lg:col-span-3 space-y-3 lg:sticky lg:top-28">
+      <!-- Kartu Navigasi Nomor -->
+      <div class="sketchbook-card rounded-2xl p-3.5">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="font-display font-semibold text-sm text-slate-800">Daftar Nomor Soal</h2>
+          <span id="mode-badge-label" class="text-[11px] px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-semibold">Latihan</span>
+        </div>
+
+        <!-- Legend Warna -->
+        <div class="flex flex-wrap gap-2 text-[10px] text-slate-500 mb-3 pb-2 border-b border-slate-100">
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-orange-500 inline-block"></i> Aktif</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></i> Benar/Selesai</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></i> Salah</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></i> Diisi (Ujian)</span>
+        </div>
+
+        <!-- Grup Pilihan Ganda -->
+        <div class="mb-2.5">
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Pilihan Ganda (1–15)</p>
+          <div id="nav-grid-pg" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+
+        <!-- Grup Isian Singkat -->
+        <div class="mb-2.5">
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Isian Singkat (16–25)</p>
+          <div id="nav-grid-isian" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+
+        <!-- Grup Esai -->
+        <div class="mb-3">
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Uraian / Esai (26–30)</p>
+          <div id="nav-grid-esai" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+
+        <!-- Tombol Selesai Ujian / Lihat Rekap Nilai -->
+        <button id="btn-finish-session" onclick="finishSession()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+          <span>🏁</span>
+          <span id="btn-finish-text">Lihat Rekap Nilai & Analisis</span>
+        </button>
+      </div>
+
+      <!-- Tombol Buka Tutor AI (Mobile & Desktop) -->
+      <div class="sketchbook-card rounded-2xl p-3.5 bg-gradient-to-br from-indigo-50/80 via-white to-orange-50/70 border-indigo-100">
+        <div class="flex items-center gap-2.5 mb-2">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-base shadow-sm">
+            🤖
+          </div>
+          <div>
+            <h3 class="font-display font-semibold text-sm text-slate-800">Tutor AI Seni Rupa</h3>
+            <p class="text-[11px] text-slate-500">Tanya konsep & tips menggambar</p>
+          </div>
+        </div>
+        <button onclick="toggleTutorPanel()" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow-sm">
+          💬 Buka Diskusi Tutor AI
+        </button>
+      </div>
+    </aside>
+
+    <!-- KOLOM TENGAH: AREA SOAL UTAMA ATAU HASIL AKHIR (9 Kolom di Desktop) -->
+    <section class="lg:col-span-9 space-y-4">
+      <!-- Container Soal Aktif -->
+      <div id="quiz-workspace" class="sketchbook-card rounded-3xl p-4 sm:p-6 animate-fade-slide">
+        <!-- Header Kartu Soal -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-orange-500 text-white font-display font-bold text-sm shadow-sm">
+              Soal No. 1
+            </span>
+            <span id="q-type-badge" class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 text-xs font-bold">
+              Pilihan Ganda
+            </span>
+            <span id="q-chapter-badge" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-medium">
+              Bab 1 • Menggambar Cerita
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="prevQuestion()" id="btn-prev" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 text-xs font-semibold transition">
+              ← Sebelumnya
+            </button>
+            <button onclick="nextQuestion()" id="btn-next" class="px-3 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:opacity-40 text-white text-xs font-semibold transition shadow-sm">
+              Selanjutnya →
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Stimulus Visual (Ilustrasi SVG / Kartu Buku Gambar) -->
+        <div id="q-stimulus-container" class="hidden mb-4"></div>
+
+        <!-- Teks Pertanyaan -->
+        <div id="q-text" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed mb-4"></div>
+
+        <!-- Area Jawaban Dinamis (PG / Isian / Esai) -->
+        <div id="q-answer-area" class="space-y-2.5"></div>
+
+        <!-- Area Feedback & Pembahasan (Tersembunyi sebelum dijawab di Mode Latihan, & tersembunyi selama Simulasi Ujian) -->
+        <div id="q-feedback-area" class="hidden mt-5 space-y-3 animate-fade-slide"></div>
+
+        <!-- KOTAK INDIKATOR KISI-KISI & KONSEP TEORI (HANYA MUNCUL SETELAH DIJAWAB / DI HALAMAN HASIL) -->
+        <div id="q-indicator-theory-box" class="hidden mt-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50/70 border border-amber-200 p-4 animate-fade-slide">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg mt-0.5">📘</span>
+            <div class="space-y-1.5 text-xs sm:text-sm">
+              <div class="font-bold text-amber-900">
+                Indikator Kisi-Kisi ASSAS: <span id="q-indicator-text" class="font-semibold text-orange-800"></span>
+              </div>
+              <div class="text-slate-700 leading-relaxed">
+                <strong class="text-slate-900">Konsep Teori Seni Rupa:</strong>
+                <span id="q-theory-text"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Container Halaman Rekap Hasil Akhir (Muncul saat tombol selesai diklik atau waktu ujian habis) -->
+      <div id="results-workspace" class="hidden sketchbook-card rounded-3xl p-4 sm:p-6 space-y-6 animate-fade-slide">
+        <!-- Ringkasan Skor -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span id="result-mode-tag" class="inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold mb-2">
+              Rekap Hasil Evaluasi
+            </span>
+            <h2 class="font-display font-bold text-2xl text-slate-800">Hasil Belajar Seni Rupa Kelas 3</h2>
+            <p class="text-sm text-slate-500 mt-1">Analisis pencapaian berdasarkan seluruh indikator Kisi-Kisi ASSAS 2026/2027.</p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-orange-50/80 border border-orange-200 rounded-2xl p-4">
+            <div class="text-center">
+              <div class="text-xs text-slate-500 font-semibold">Nilai Akhir</div>
+              <div id="final-score-number" class="font-display font-bold text-4xl text-orange-600">0</div>
+              <div class="text-[11px] text-slate-500">dari 100</div>
+            </div>
+            <div class="h-12 w-px bg-orange-200"></div>
+            <div class="text-xs space-y-1 text-slate-700">
+              <div>✅ PG Benar: <strong id="stat-pg">0/15</strong></div>
+              <div>✍️ Isian Benar: <strong id="stat-isian">0/10</strong></div>
+              <div>📝 Rata-rata Esai: <strong id="stat-esai">0%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grafik Capaian Per Bab & Jenis Soal -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 p-4 bg-white">
+            <h3 class="font-display font-semibold text-sm text-slate-800 mb-2">Grafik Penguasaan Materi per Bab</h3>
+            <div class="h-52 relative">
+              <canvas id="chapterChart"></canvas>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 p-4 bg-white flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-semibold text-sm text-slate-800 mb-2">Rekomendasi Belajar</h3>
+              <p id="study-recommendation" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+            </div>
+            <div class="pt-3 flex flex-wrap gap-2">
+              <button onclick="backToQuiz()" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition">
+                ← Kembali ke Soal
+              </button>
+              <button onclick="evaluateAllExamEssays()" id="btn-batch-ai-eval" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                ✨ Nilai Semua Esai dengan Gemini AI
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pembahasan Lengkap & Evaluasi Esai di Halaman Hasil -->
+        <div>
+          <h3 class="font-display font-bold text-lg text-slate-800 mb-3">Rincian Jawaban, Indikator Kisi-Kisi & Pembahasan Lengkap</h3>
+          <div id="results-detail-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DRAWER PANEL TUTOR AI -->
+  <div id="tutor-drawer" class="fixed inset-y-0 right-0 z-40 w-full sm:w-96 bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🎨</span>
+        <div>
+          <h3 class="font-display font-bold text-sm">Tutor AI Seni Rupa</h3>
+          <p class="text-[11px] text-indigo-100">Membaca konteks soal aktif secara otomatis</p>
+        </div>
+      </div>
+      <button onclick="toggleTutorPanel()" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold">
+        ✕ Tutup
+      </button>
+    </div>
+
+    <!-- Quick Prompts -->
+    <div class="p-3 bg-indigo-50/70 border-b border-indigo-100">
+      <p class="text-[11px] font-semibold text-indigo-900 mb-1.5">Pertanyaan Cepat:</p>
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="askTutorQuick('Jelaskan dengan analogi sederhana untuk anak kelas 3 SD')" class="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
+          💡 Jelaskan dengan analogi sederhana
+        </button>
+        <button onclick="askTutorQuick('Kenapa jawaban saya kurang lengkap atau keliru?')" class="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
+          🔍 Kenapa jawaban saya kurang lengkap?
+        </button>
+        <button onclick="askTutorQuick('Beri tips menggambar praktis sesuai materi soal ini')" class="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
+          ✏️ Beri tips menggambar
+        </button>
+        <button onclick="askTutorQuick('Beri contoh benda atau gambar lain di sekitar kita')" class="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
+          🌟 Beri contoh kasus lain
+        </button>
+      </div>
+    </div>
+
+    <!-- Riwayat Chat Tutor -->
+    <div id="tutor-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs sm:text-sm bg-slate-50/50">
+      <div class="p-3 rounded-2xl bg-white border border-slate-200 text-slate-700 shadow-sm">
+        Halo! Aku <strong>Tutor Seni Rupa</strong>. Klik salah satu pertanyaan cepat di atas atau ketik pertanyaanmu tentang soal yang sedang tampil ya!
+      </div>
+    </div>
+
+    <!-- Input Chat Tutor -->
+    <form onsubmit="handleTutorSubmit(event)" class="p-3 border-t border-slate-200 bg-white flex gap-2">
+      <input id="tutor-input" type="text" placeholder="Tanya tentang soal ini..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-indigo-500" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+        Kirim
+      </button>
+    </form>
+  </div>
+
+  <!-- MODAL PENGATURAN GEMINI API KEY -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 animate-fade-slide">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⚙️</span>
+          <h3 class="font-display font-bold text-lg text-slate-800">Pengaturan Gemini API Key</h3>
+        </div>
+        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Masukkan <strong>Google Gemini API Key</strong> pribadi Anda untuk mengaktifkan penilaian semantik otomatis pada soal Esai dan diskusi interaktif bersama Tutor AI. Kunci disimpan aman di browser (<code>localStorage</code>) Anda.
+      </p>
+
+      <div>
+        <label for="gemini-api-key-input" class="block text-xs font-bold text-slate-700 mb-1">Gemini API Key</label>
+        <input id="gemini-api-key-input" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500 font-mono" />
+      </div>
+
+      <div id="api-test-result" class="hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button onclick="testGeminiConnection()" id="btn-test-api" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">
+          🔌 Tes Koneksi API Key
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button onclick="clearGeminiApiKey()" class="px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-semibold">
+            Hapus
+          </button>
+          <button onclick="saveGeminiApiKey()" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-sm transition">
+            Simpan Kunci
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI RESET PROGRES -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 animate-fade-slide">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">
+        🗑️
+      </div>
+      <div class="text-center space-y-1.5">
+        <h3 class="font-display font-bold text-lg text-slate-800">Reset Progres Belajar?</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Semua jawaban, nilai, dan timer pada mode saat ini akan dihapus dan dikembalikan ke awal. Tindakan ini tidak dapat dibatalkan.
+        </p>
+      </div>
+      <div class="flex items-center justify-center gap-2.5 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          Batal
+        </button>
+        <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
+          Ya, Reset Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. KOLEKSI ILUSTRASI SVG VISUAL SENI RUPA (MANDIRI, DETAIL & BERWARNA)
+     *************************************************************************/
+    const ART_SVG = {
+      // Ilustrasi PG 2: Tema Cerita Tolong-Menolong di Sekolah
+      temaTolongMenolong: `
+        <div class="art-frame rounded-2xl p-3">
+          <div class="text-xs font-bold text-orange-800 mb-2 flex items-center gap-1.5">
+            <span>🖼️</span> Ilustrasi Buku Gambar: Peristiwa di Halaman Sekolah
+          </div>
+          <svg viewBox="0 0 460 190" class="w-full max-h-52 rounded-xl bg-sky-100 border border-amber-200">
+            <!-- Langit & Awan -->
+            <circle cx="405" cy="36" r="20" fill="#fde047" />
+            <path d="M55 38 Q65 25 80 32 Q95 22 108 35 Q118 38 110 48 L52 48 Q45 42 55 38 Z" fill="#ffffff" />
+            <!-- Gedung Sekolah Latar -->
+            <rect x="20" y="55" width="130" height="75" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <polygon points="12,55 85,24 158,55" fill="#ea580c"/>
+            <rect x="70" y="92" width="28" height="38" fill="#92400e"/>
+            <rect x="35" y="72" width="22" height="20" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+            <rect x="112" y="72" width="22" height="20" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+            <!-- Tanah / Halaman -->
+            <rect x="0" y="130" width="460" height="60" fill="#86efac"/>
+            <path d="M0 145 Q230 132 460 148 L460 190 L0 190 Z" fill="#fde68a"/>
+            <!-- Anak 1 terjatuh (kiri tengah) -->
+            <circle cx="205" cy="128" r="13" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/>
+            <path d="M194 123 Q205 112 216 123" fill="#1e293b"/>
+            <rect x="193" y="141" width="26" height="22" rx="6" fill="#3b82f6"/>
+            <line x1="218" y1="148" x2="240" y2="140" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+            <!-- Buku terjatuh -->
+            <rect x="165" y="158" width="22" height="14" rx="2" transform="rotate(-12 165 158)" fill="#f43f5e" stroke="#881337" stroke-width="1.5"/>
+            <!-- Anak 2 menolong (kanan tengah) -->
+            <circle cx="268" cy="108" r="14" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/>
+            <path d="M255 103 Q268 90 281 103" fill="#1e293b"/>
+            <rect x="254" y="122" width="28" height="32" rx="6" fill="#f97316"/>
+            <rect x="256" y="154" width="10" height="20" fill="#1e3a8a"/>
+            <rect x="270" y="154" width="10" height="20" fill="#1e3a8a"/>
+            <line x1="256" y1="130" x2="238" y2="141" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+            <!-- Balon Bicara -->
+            <rect x="292" y="72" width="142" height="34" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="2"/>
+            <text x="363" y="93" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">"Ayo kubantu berdiri!"</text>
+          </svg>
+        </div>
+      `,
+
+      // Ilustrasi PG 3: 4 Langkah Menggambar Cerita
+      langkahMenggambar: `
+        <div class="art-frame rounded-2xl p-3">
+          <div class="text-xs font-bold text-orange-800 mb-2">🪜 Urutan Tahapan Membuat Gambar Cerita</div>
+          <svg viewBox="0 0 480 140" class="w-full max-h-40">
+            <!-- Langkah 1 -->
+            <rect x="6" y="8" width="108" height="122" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+            <text x="60" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="#c2410c">1. Tentukan Tema</text>
+            <circle cx="60" cy="68" r="24" fill="#ffedd5" stroke="#fb923c" stroke-width="1.5"/>
+            <text x="60" y="72" text-anchor="middle" font-size="18">💡</text>
+            <text x="60" y="112" text-anchor="middle" font-size="9" fill="#475569">Ide Cerita & Tokoh</text>
+
+            <text x="121" y="72" font-size="14" font-weight="bold" fill="#ea580c">→</text>
+
+            <!-- Langkah 2 -->
+            <rect x="132" y="8" width="108" height="122" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="186" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">2. Sketsa Tipis</text>
+            <circle cx="186" cy="66" r="16" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <path d="M168 95 Q186 78 204 95" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="186" y="112" text-anchor="middle" font-size="9" fill="#475569">Pensil Garis Tipis</text>
+
+            <text x="247" y="72" font-size="14" font-weight="bold" fill="#ea580c">→</text>
+
+            <!-- Langkah 3 -->
+            <rect x="258" y="8" width="108" height="122" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+            <text x="312" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">3. Tebalkan Garis</text>
+            <circle cx="312" cy="66" r="16" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <path d="M294 95 Q312 78 330 95" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="312" y="112" text-anchor="middle" font-size="9" fill="#475569">Rapikan Outline</text>
+
+            <text x="373" y="72" font-size="14" font-weight="bold" fill="#ea580c">→</text>
+
+            <!-- Langkah 4 -->
+            <rect x="384" y="8" width="90" height="122" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+            <text x="429" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">4. Warnai</text>
+            <circle cx="429" cy="66" r="16" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+            <path d="M411 95 Q429 78 447 95 Z" fill="#f97316" stroke="#0f172a" stroke-width="2"/>
+            <text x="429" y="112" text-anchor="middle" font-size="9" fill="#065f46">Warna & Tekstur</text>
+          </svg>
+        </div>
+      `,
+
+      // Ilustrasi PG 4: Tokoh Utama Menanam Pohon
+      tokohUtama: `
+        <div class="art-frame rounded-2xl p-3">
+          <div class="text-xs font-bold text-orange-800 mb-2">🌟 Perhatikan Ukuran & Posisi Tokoh pada Gambar</div>
+          <svg viewBox="0 0 460 175" class="w-full max-h-48 rounded-xl bg-emerald-50 border border-emerald-200">
+            <!-- Latar Bukit & Awan -->
+            <path d="M0 110 Q130 70 260 110 T460 100 L460 175 L0 175 Z" fill="#bbf7d0"/>
+            <rect x="0" y="135" width="460" height="40" fill="#86efac"/>
+            <!-- Pohon Kecil Latar Belakang -->
+            <rect x="380" y="88" width="8" height="24" fill="#78350f"/>
+            <circle cx="384" cy="80" r="16" fill="#4ade80"/>
+            <rect x="65" y="92" width="7" height="20" fill="#78350f"/>
+            <circle cx="68" cy="85" r="14" fill="#4ade80"/>
+            <!-- TOKOH UTAMA BESAR DI TENGAH -->
+            <circle cx="220" cy="62" r="22" fill="#fed7aa" stroke="#7c2d12" stroke-width="2"/>
+            <path d="M198 56 Q220 34 242 56" fill="#1e293b"/>
+            <circle cx="213" cy="60" r="2.2" fill="#0f172a"/>
+            <circle cx="227" cy="60" r="2.2" fill="#0f172a"/>
+            <path d="M214 69 Q220 75 226 69" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+            <rect x="198" y="85" width="44" height="52" rx="10" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>
+            <!-- Bibit Pohon yang Ditanam -->
+            <rect x="262" y="132" width="38" height="26" rx="4" fill="#b45309"/>
+            <line x1="281" y1="132" x2="281" y2="104" stroke="#15803d" stroke-width="4"/>
+            <ellipse cx="272" cy="108" rx="10" ry="6" fill="#22c55e"/>
+            <ellipse cx="290" cy="104" rx="10" ry="6" fill="#22c55e"/>
+            <!-- Label -->
+            <rect x="135" y="12" width="170" height="22" rx="11" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="220" y="27" text-anchor="middle" font-size="11" font-weight="bold" fill="#c2410c">Bima Sedang Menanam Bibit</text>
+          </svg>
+        </div>
+      `,
+
+      // Ilustrasi PG 5: Perbandingan Komposisi Seimbang vs Tidak Seimbang
+      komposisiSeimbang: `
+        <div class="art-frame rounded-2xl p-3">
+          <div class="text-xs font-bold text-orange-800 mb-2">⚖️ Perbandingan Tata Letak (Komposisi) pada Kertas Gambar</div>
+          <svg viewBox="0 0 460 155" class="w-full max-h-44">
+            <!-- Gambar A: Komposisi Seimbang -->
+            <rect x="10" y="8" width="205" height="138" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/>
+            <text x="112" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">Gambar A (Komposisi Seimbang)</text>
+            <rect x="24" y="34" width="177" height="98" rx="6" fill="#f0fdf4" stroke="#a7f3d0"/>
+            <!-- Rumah di kiri-tengah, pohon di kanan-tengah, matahari di atas -->
+            <circle cx="172" cy="52" r="11" fill="#facc15"/>
+            <rect x="48" y="75" width="52" height="42" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+            <polygon points="42,75 74,52 106,75" fill="#ea580c"/>
+            <rect x="136" y="82" width="12" height="35" fill="#78350f"/>
+            <circle cx="142" cy="70" r="22" fill="#22c55e"/>
+            <line x1="24" y1="117" x2="201" y2="117" stroke="#16a34a" stroke-width="2"/>
+
+            <!-- Gambar B: Berat Sebelah -->
+            <rect x="245" y="8" width="205" height="138" rx="10" fill="#ffffff" stroke="#f43f5e" stroke-width="2.5"/>
+            <text x="347" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#be123c">Gambar B (Berat Sebelah)</text>
+            <rect x="259" y="34" width="177" height="98" rx="6" fill="#fff1f2" stroke="#fecdd3"/>
+            <!-- Semua menumpuk di pojok kiri bawah -->
+            <rect x="266" y="100" width="26" height="22" fill="#fed7aa" stroke="#c2410c"/>
+            <polygon points="264,100 279,88 294,100" fill="#ea580c"/>
+            <circle cx="304" cy="106" r="11" fill="#22c55e"/>
+            <text x="372" y="82" text-anchor="middle" font-size="10" fill="#9f1239">(Kosong melompong)</text>
+          </svg>
+        </div>
+      `,
+
+      // Ilustrasi PG 6 & 7: Objek Terlalu Kecil di Sudut Kertas
+      objekSudutKecil: `
+        <div class="art-frame rounded-2xl p-3">
+          <div class="text-xs font-bold text-orange-800 mb-2">📄 Kertas Gambar A4 dengan Objek Sangat Kecil di Pojok</div>
+          <svg viewBox="0 0 460 155" class="w-full max-h-44">
+            <rect x="65" y="10" width="330" height="135" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+            <text x="230" y="72" text-anchor="middle" font-size="12" fill="#94a3b8" font-style="italic">Area Kertas Kosong Terlalu Luas (85%)</text>
+            <!-- Objek mini di pojok kiri bawah -->
+            <circle cx="88" cy="122" r="5" fill="#fb923c" stroke="#7c2d12"/>
+            <rect x="83" y="128" width="10" height="11" fill="#3b82f6"/>
+            <path d="M105 128 L135 110" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="140" y="112" font-size="10" font-weight="bold" fill="#dc2626">Objek terlalu kecil di sudut kertas!</text>
+          </svg>
+        </div>
+      `,
+
+      // Ilustrasi PG 8: Ruang Depan (Foreground), Tengah, Latar Belakang
+      ruangDepan: `
+        <div class="art-frame rounded-2xl p-3">
+          <div class="text-xs font-bold text-orange-800 mb-2">🏔️ Pembagian Bidang Ruang pada Gambar Pemandangan & Cerita</div>
+          <svg viewBox="0 0 460 175" class="w-full max-h-48 rounded-xl bg-sky-100 border border-sky-200">
+            <!-- Latar Belakang (Background): Gunung jauh & kecil -->
+            <polygon points="180,95 250,35 320,95" fill="#93c5fd"/>
+            <polygon points="270,95 340,42 410,95" fill="#60a5fa"/>
+            <rect x="295" y="18" width="150" height="20" rx="6" fill="#ffffff" stroke="#3b82f6"/>
+            <text x="370" y="32" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">Latar Belakang (Jauh & Kecil)</text>
+
+            <!-- Ruang Tengah (Middleground): Bukit & Rumah sedang -->
+            <path d="M0 115 Q160 80 320 115 T460 105 L460 175 L0 175 Z" fill="#86efac"/>
+            <rect x="215" y="88" width="32" height="24" fill="#fde68a" stroke="#b45309"/>
+            <polygon points="210,88 231,73 252,88" fill="#ea580c"/>
+
+            <!-- Ruang Depan (Foreground): Pohon & Anak Besar, Detail & Jelas -->
+            <path d="M0 135 Q220 120 460 142 L460 175 L0 175 Z" fill="#22c55e"/>
+            <rect x="38" y="45" width="22" height="125" fill="#78350f"/>
+            <circle cx="49" cy="42" r="38" fill="#15803d"/>
+            <!-- Bunga detail di ruang depan -->
+            <circle cx="115" cy="152" r="8" fill="#f43f5e"/>
+            <circle cx="115" cy="152" r="3" fill="#facc15"/>
+            <circle cx="145" cy="156" r="8" fill="#f97316"/>
+            <circle cx="145" cy="156" r="3" fill="#fef08a"/>
+
+            <rect x="75" y="102" width="165" height="22" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+            <text x="157" y="117" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">Ruang Depan: Besar, Dekat & Detail</text>
+          </svg>
+        </div>
+      `,
+
+      // Ilustrasi PG 11: Teknik Tekstur Semu (Arsir, Pointilis/Titik, Frottage/Gosok)
+      teknikTeksturSemu: `
+        <div class="art-frame rounded-2xl p-3">
+          <div class="text-xs font-bold text-orange-800 mb-2">✏️ Contoh Teknik Membuat Tekstur Semu pada Kertas Gambar</div>
+          <svg viewBox="0 0 460 135" class="w-full max-h-40">
+            <!-- Teknik Arsir -->
+            <rect x="10" y="10" width="136" height="115" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="2"/>
+            <text x="78" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#c2410c">1. Teknik Arsir</text>
+            <g stroke="#334155" stroke-width="1.8">
+              <line x1="30" y1="45" x2="65" y2="95"/><line x1="42" y1="45" x2="77" y2="95"/>
+              <line x1="54" y1="45" x2="89" y2="95"/><line x1="66" y1="45" x2="101" y2="95"/>
+              <line x1="78" y1="45" x2="113" y2="95"/><line x1="90" y1="45" x2="125" y2="95"/>
+              <line x1="30" y1="95" x2="65" y2="45"/><line x1="42" y1="95" x2="77" y2="45"/>
+              <line x1="54" y1="95" x2="89" y2="45"/><line x1="66" y1="95" x2="101" y2="45"/>
+            </g>
+            <text x="78" y="114" text-anchor="middle" font-size="9" fill="#64748b">Garis sejajar / silang</text>
+
+            <!-- Teknik Pointilis (Titik) -->
+            <rect x="162" y="10" width="136" height="115" rx="10" fill="#ffffff" stroke="#14b8a6" stroke-width="2"/>
+            <text x="230" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">2. Teknik Titik</text>
+            <g fill="#0f172a">
+              <circle cx="195" cy="52" r="2"/><circle cx="205" cy="50" r="2"/><circle cx="215" cy="54" r="2"/><circle cx="225" cy="49" r="2"/><circle cx="235" cy="53" r="2"/><circle cx="245" cy="50" r="2"/><circle cx="255" cy="55" r="2"/>
+              <circle cx="190" cy="64" r="2"/><circle cx="200" cy="66" r="2"/><circle cx="210" cy="62" r="2"/><circle cx="220" cy="67" r="2"/><circle cx="230" cy="63" r="2"/><circle cx="240" cy="66" r="2"/><circle cx="250" cy="62" r="2"/><circle cx="262" cy="65" r="2"/>
+              <circle cx="195" cy="78" r="2"/><circle cx="205" cy="76" r="2"/><circle cx="215" cy="80" r="2"/><circle cx="225" cy="75" r="2"/><circle cx="235" cy="79" r="2"/><circle cx="245" cy="76" r="2"/><circle cx="258" cy="78" r="2"/>
+              <circle cx="200" cy="90" r="2"/><circle cx="212" cy="92" r="2"/><circle cx="224" cy="89" r="2"/><circle cx="236" cy="91" r="2"/><circle cx="248" cy="89" r="2"/>
+            </g>
+            <text x="230" y="114" text-anchor="middle" font-size="9" fill="#64748b">Kumpulan titik rapat</text>
+
+            <!-- Teknik Frottage (Gosok) -->
+            <rect x="314" y="10" width="136" height="115" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+            <text x="382" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#6d28d9">3. Teknik Gosok</text>
+            <ellipse cx="382" cy="70" rx="34" ry="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+            <line x1="352" y1="70" x2="412" y2="70" stroke="#7c3aed" stroke-width="1.5"/>
+            <line x1="368" y1="70" x2="360" y2="57" stroke="#7c3aed"/><line x1="382" y1="70" x2="374" y2="54" stroke="#7c3aed"/><line x1="396" y1="70" x2="388" y2="57" stroke="#7c3aed"/>
+            <line x1="368" y1="70" x2="360" y2="83" stroke="#7c3aed"/><line x1="382" y1="70" x2="374" y2="86" stroke="#7c3aed"/><line x1="396" y1="70" x2="388" y2="83" stroke="#7c3aed"/>
+            <text x="382" y="114" text-anchor="middle" font-size="9" fill="#64748b">Menggosok daun/koin</text>
+          </svg>
+        </div>
+      `,
+
+      // Ilustrasi PG 12: Perbandingan Permukaan Benda Kasar vs Halus
+      bendaKasarHalus: `
+        <div class="art-frame rounded-2xl p-3">
+          <div class="text-xs font-bold text-orange-800 mb-2">🖐️ Mengamati Permukaan Benda di Sekitar Kita</div>
+          <svg viewBox="0 0 460 130" class="w-full max-h-36">
+            <!-- Benda 1: Kulit Salak / Batu Karang (Kasar) -->
+            <rect x="10" y="10" width="136" height="110" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+            <polygon points="78,34 106,68 78,100 50,68" fill="#7c2d12" stroke="#431407" stroke-width="2"/>
+            <path d="M64 56 L78 46 L92 56 M58 70 L78 58 L98 70 M64 84 L78 72 L92 84" fill="none" stroke="#fdba74" stroke-width="1.5"/>
+            <text x="78" y="114" text-anchor="middle" font-size="10" font-weight="bold" fill="#9a3412">Kulit Salak / Batu</text>
+
+            <!-- Benda 2: Kaca Cermin (Licin/Halus) -->
+            <rect x="162" y="10" width="136" height="110" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="195" y="34" width="70" height="60" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <line x1="205" y1="44" x2="225" y2="84" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="216" y1="44" x2="232" y2="76" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <text x="230" y="114" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Kaca Cermin</text>
+
+            <!-- Benda 3: Kertas HVS (Halus) -->
+            <rect x="314" y="10" width="136" height="110" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="352" y="34" width="60" height="60" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="382" y="114" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Kertas HVS / Keramik</text>
+          </svg>
+        </div>
+      `,
+
+      // Ilustrasi PG 14: Teknik Gradasi Warna Halus
+      gradasiWarna: `
+        <div class="art-frame rounded-2xl p-3">
+          <div class="text-xs font-bold text-orange-800 mb-2">🌈 Contoh Pewarnaan Halus & Gradasi (Gelap ke Terang)</div>
+          <svg viewBox="0 0 460 115" class="w-full max-h-32">
+            <defs>
+              <linearGradient id="gradOrange" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9a3412"/>
+                <stop offset="45%" stop-color="#f97316"/>
+                <stop offset="80%" stop-color="#fdba74"/>
+                <stop offset="100%" stop-color="#fef3c7"/>
+              </linearGradient>
+              <linearGradient id="gradTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#115e59"/>
+                <stop offset="50%" stop-color="#14b8a6"/>
+                <stop offset="100%" stop-color="#ccfbf1"/>
+              </linearGradient>
+            </defs>
+            <rect x="16" y="14" width="428" height="36" rx="10" fill="url(#gradOrange)" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="30" y="36" font-size="11" font-weight="bold" fill="#ffffff">Warna Tua / Gelap</text>
+            <text x="430" y="36" text-anchor="end" font-size="11" font-weight="bold" fill="#9a3412">Warna Muda / Terang</text>
+
+            <rect x="16" y="60" width="428" height="36" rx="10" fill="url(#gradTeal)" stroke="#0d9488" stroke-width="1.5"/>
+            <text x="230" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Perpindahan warna menyatu lembut tanpa garis batas kasar</text>
+          </svg>
+        </div>
+      `,
+
+      // Ilustrasi Esai 30: Tekstur Semu pada Batang & Daun Pohon
+      teksturPohon: `
+        <div class="art-frame rounded-2xl p-3">
+          <div class="text-xs font-bold text-orange-800 mb-2">🌳 Contoh Tekstur Semu pada Gambar Pohon</div>
+          <svg viewBox="0 0 460 165" class="w-full max-h-44 rounded-xl bg-sky-50 border border-emerald-200">
+            <!-- Tajuk Daun Pohon dengan tekstur titik & lengkung -->
+            <circle cx="170" cy="68" r="44" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+            <circle cx="235" cy="56" r="48" fill="#16a34a" stroke="#15803d" stroke-width="2"/>
+            <circle cx="290" cy="72" r="40" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+            <!-- Titik-titik daun -->
+            <g fill="#dcfce7">
+              <circle cx="160" cy="55" r="2.5"/><circle cx="175" cy="65" r="2.5"/><circle cx="155" cy="75" r="2.5"/>
+              <circle cx="225" cy="42" r="2.5"/><circle cx="242" cy="52" r="2.5"/><circle cx="230" cy="66" r="2.5"/>
+              <circle cx="285" cy="60" r="2.5"/><circle cx="300" cy="72" r="2.5"/><circle cx="280" cy="82" r="2.5"/>
+            </g>
+            <!-- Batang Pohon dengan garis tekstur kulit kayu -->
+            <path d="M210 92 L202 155 L262 155 L254 92 Z" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+            <path d="M218 100 Q222 125 216 148 M232 96 Q228 122 234 150 M245 102 Q249 128 244 148" fill="none" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/>
+            <!-- Penunjuk -->
+            <line x1="255" y1="125" x2="310" y2="125" stroke="#7c2d12" stroke-width="1.5"/>
+            <rect x="310" y="112" width="138" height="26" rx="8" fill="#ffffff" stroke="#fb923c"/>
+            <text x="379" y="129" text-anchor="middle" font-size="10" font-weight="bold" fill="#9a3412">Garis lengkung kulit kayu</text>
+          </svg>
+        </div>
+      `
+    };
+
+    /*************************************************************************
+     * 2. BANK DATA SOAL LENGKAP (30 SOAL MODE LATIHAN + 30 SOAL VARIASI UJIAN)
+     *    Dipetakan 100% sesuai lampiran Kisi-Kisi Seni Rupa Kelas 3 ASSAS 26/27
+     *************************************************************************/
+    const PRACTICE_QUESTIONS = [
+      // ==================== PILIHAN GANDA (1 - 15) ====================
+      {
+        id: 1,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menunjukkan arti menggambar cerita.',
+        theory: 'Menggambar cerita adalah kegiatan membuat gambar yang menceritakan suatu peristiwa, kejadian, atau kisah sehingga orang yang melihatnya dapat memahami isi cerita melalui gambar tersebut.',
+        question: 'Apa yang dimaksud dengan <strong>menggambar cerita</strong> dalam pelajaran Seni Rupa?',
+        options: [
+          'Menggambar bentuk lingkaran dan persegi secara berulang-ulang',
+          'Kegiatan membuat gambar yang menceritakan suatu peristiwa atau kisah tertentu',
+          'Menulis karangan cerita panjang di buku tulis tanpa gambar apa pun',
+          'Mewarnai kertas kosong dengan satu warna saja sampai penuh'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Menggambar lingkaran dan persegi secara berulang disebut menggambar pola atau ragam hias geometris.',
+          'Benar! Menggambar cerita menampilkan tokoh dan peristiwa sehingga pesan cerita terlihat jelas secara visual.',
+          'Salah. Menulis karangan tanpa gambar adalah kegiatan mengarang teks, bukan menggambar cerita.',
+          'Salah. Mewarnai kertas dengan satu warna penuh hanya latihan blok warna, belum menceritakan peristiwa.'
+        ]
+      },
+      {
+        id: 2,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menunjukkan tentang tema untuk menggambar cerita.',
+        theory: 'Tema adalah gagasan pokok atau ide utama yang mendasari pembuatan gambar cerita, misalnya tema tolong-menolong, lingkungan sekolah, keluarga, atau kegiatan sehari-hari.',
+        stimulus: ART_SVG.temaTolongMenolong,
+        question: 'Perhatikan ilustrasi gambar cerita di atas! Tema yang paling tepat untuk gambar tersebut adalah ....',
+        options: [
+          'Bencana banjir bandang di desa',
+          'Tolong-menolong bersama teman di sekolah',
+          'Suasana pasar malam yang sangat ramai',
+          'Perlombaan berenang di kolam renang'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Pada gambar tidak terlihat genangan banjir, melainkan halaman sekolah yang cerah.',
+          'Benar! Gambar menunjukkan seorang anak yang membantu temannya berdiri setelah terjatuh di halaman sekolah.',
+          'Salah. Latar pada gambar adalah gedung sekolah pada siang hari, bukan pasar malam.',
+          'Salah. Tidak ada kolam renang maupun lomba renang dalam adegan gambar tersebut.'
+        ]
+      },
+      {
+        id: 3,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menunjukkan tentang langkah dalam mengambil gambar cerita.',
+        theory: 'Langkah membuat gambar cerita secara urut adalah: (1) menentukan tema/ide cerita, (2) membuat sketsa tipis dengan pensil, (3) menebalkan dan merapikan garis gambar, serta (4) mewarnai dan memberi detail tekstur.',
+        stimulus: ART_SVG.langkahMenggambar,
+        question: 'Setelah menentukan tema cerita, langkah kedua yang harus dilakukan saat membuat gambar cerita adalah ....',
+        options: [
+          'Langsung mewarnai seluruh kertas dengan spidol tebal',
+          'Membuat sketsa gambar menggunakan garis pensil yang tipis',
+          'Menghapus seluruh gambar yang sudah selesai diwarnai',
+          'Menempelkan kertas ke dinding sebelum digambar'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Langsung mewarnai tanpa sketsa membuat bentuk gambar sulit diperbaiki jika keliru.',
+          'Benar! Sketsa tipis memudahkan kita merancang posisi tokoh dan memperbaiki garis yang kurang tepat.',
+          'Salah. Gambar yang sudah selesai diwarnai tidak perlu dihapus seluruhnya.',
+          'Salah. Menggambar lebih nyaman dilakukan di atas meja sebelum dipajang.'
+        ]
+      },
+      {
+        id: 4,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menunjukkan tentang tokoh utama dalam menggambar cerita.',
+        theory: 'Tokoh utama dalam gambar cerita adalah pelaku yang menjadi pusat perhatian cerita. Tokoh utama biasanya digambar lebih besar, jelas, dan berada di posisi yang mudah dilihat.',
+        stimulus: ART_SVG.tokohUtama,
+        question: 'Pada gambar cerita di atas, siapakah yang menjadi <strong>tokoh utama</strong> dan bagaimana cara menggambarnya agar mudah dikenali?',
+        options: [
+          'Pohon kecil di kejauhan yang digambar sangat samar',
+          'Anak yang sedang menanam bibit pohon dan digambar paling besar serta jelas di bagian tengah',
+          'Awan putih di langit yang ukurannya paling kecil',
+          'Batu kerikil kecil yang tersembunyi di balik rumput'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Pohon kecil di kejauhan hanya berfungsi sebagai latar belakang pendukung suasana.',
+          'Benar! Bima yang sedang menanam bibit adalah tokoh utama sehingga digambar besar, detail, dan menjadi pusat perhatian.',
+          'Salah. Awan putih merupakan elemen latar langit, bukan pelaku utama cerita.',
+          'Salah. Kerikil di balik rumput hanyalah hiasan pelengkap tanah.'
+        ]
+      },
+      {
+        id: 5,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menunjukkan tentang komposisi pada seimbang.',
+        theory: 'Komposisi seimbang adalah susunan objek gambar di bagian kiri, kanan, atas, dan bawah kertas yang tertata serasi sehingga tidak berat sebelah dan nyaman dipandang mata.',
+        stimulus: ART_SVG.komposisiSeimbang,
+        question: 'Perhatikan perbandingan Gambar A dan Gambar B di atas! Mengapa <strong>Gambar A</strong> disebut memiliki <strong>komposisi seimbang</strong>?',
+        options: [
+          'Karena semua benda ditumpuk menjadi satu di pojok kiri bawah',
+          'Karena objek rumah, pohon, dan matahari tersebar serasi di sisi kiri dan kanan kertas',
+          'Karena kertas gambarnya dibiarkan kosong tanpa ada benda apa pun',
+          'Karena ukuran pohon dibuat menutupi seluruh kertas'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Menumpuk benda di satu sudut justru membuat komposisi berat sebelah seperti pada Gambar B.',
+          'Benar! Pada Gambar A, rumah di kiri dan pohon di kanan tertata proporsional sehingga tampak seimbang dan rapi.',
+          'Salah. Kertas yang kosong belum memiliki susunan objek gambar.',
+          'Salah. Jika pohon menutupi seluruh kertas, gambar tidak memiliki ruang dan keseimbangan.'
+        ]
+      },
+      {
+        id: 6,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menunjukkan tentang akibat objek yang terlalu kecil di sudut kertas.',
+        theory: 'Jika objek utama digambar terlalu kecil di sudut kertas, maka sebagian besar bidang kertas akan terlihat kosong melompong dan perhatian pengamat tidak tertuju pada objek cerita.',
+        stimulus: ART_SVG.objekSudutKecil,
+        question: 'Apa akibat yang terlihat pada gambar di atas ketika objek digambar terlalu kecil di sudut kertas?',
+        options: [
+          'Gambar terlihat sangat penuh dan sesak oleh banyak tokoh',
+          'Bidang kertas terlihat terlalu kosong dan objek utama kurang terlihat jelas',
+          'Warna gambar menjadi semakin cerah dan berkilau',
+          'Tokoh cerita tampak sangat gagah memenuhi seluruh halaman'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Gambar justru terlihat sangat sepi, bukan penuh dan sesak.',
+          'Benar! Objek yang terlalu kecil di pojok menyisakan ruang kosong berlebihan dan membuat tokoh sulit diamati.',
+          'Salah. Ukuran dan letak objek tidak membuat warna berubah berkilau.',
+          'Salah. Tokoh yang kecil di pojok tidak memenuhi halaman gambar.'
+        ]
+      },
+      {
+        id: 7,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menunjukkan tentang dampak penempatan objek yang salah pada gambar, jika terlalu kecil disudut kertas.',
+        theory: 'Dampak penempatan objek yang salah (terlalu kecil di sudut kertas) adalah komposisi gambar menjadi tidak seimbang (berat sebelah) dan pesan cerita sulit tersampaikan kepada orang yang melihat.',
+        question: 'Dampak buruk dari penempatan objek yang salah—seperti menggambar tokoh terlalu kecil di sudut kertas—adalah ....',
+        options: [
+          'Gambar menjadi seimbang dan sangat mudah dipahami ceritanya',
+          'Komposisi gambar menjadi berat sebelah dan pesan cerita sulit tersampaikan',
+          'Kertas gambar menjadi lebih hemat dan tidak perlu diwarnai',
+          'Semua objek latar belakang berubah menjadi tokoh utama'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Penempatan di pojok dengan ukuran mini justru merusak keseimbangan gambar.',
+          'Benar! Penempatan yang keliru mengakibatkan ketimpangan tata letak dan pesan cerita kurang jelas.',
+          'Salah. Dalam menggambar cerita, bidang gambar sebaiknya dimanfaatkan secara proporsional.',
+          'Salah. Tidak ada objek latar belakang yang otomatis menjadi tokoh utama.'
+        ]
+      },
+      {
+        id: 8,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menunjukkan tentang ciri ruang depan pada gambar cerita.',
+        theory: 'Ruang depan (foreground) adalah bagian gambar yang letaknya paling dekat dengan pandangan mata kita. Cirinya: ukuran benda digambar lebih besar, warnanya lebih jelas/kontras, dan detailnya terlihat lengkap.',
+        stimulus: ART_SVG.ruangDepan,
+        question: 'Berdasarkan gambar pemandangan di atas, bagaimanakah ciri-ciri objek yang berada di <strong>ruang depan (foreground)</strong>?',
+        options: [
+          'Digambar sangat kecil, samar, dan letaknya jauh di kaki langit',
+          'Digambar lebih besar, dekat dengan pengamat, serta memiliki warna dan detail yang jelas',
+          'Tidak diberi warna sama sekali dan selalu tersembunyi di balik gunung',
+          'Hanya berupa garis putus-putus tipis di bagian paling atas kertas'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Ukuran kecil dan samar di kejauhan merupakan ciri latar belakang (background).',
+          'Benar! Benda di ruang depan (seperti pohon besar dan bunga di bagian bawah) tampak besar, dekat, dan detail.',
+          'Salah. Justru ruang depan diberi warna paling jelas dan lengkap.',
+          'Salah. Bagian paling atas kertas umumnya adalah langit atau latar jauh.'
+        ]
+      },
+      {
+        id: 9,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang pengertian tekstur.',
+        theory: 'Tekstur adalah sifat atau nilai raba permukaan suatu benda, misalnya halus, kasar, licin, bergelombang, atau berbulu yang dapat dirasakan dengan indra peraba maupun dilihat mata.',
+        question: 'Dalam seni rupa, pengertian dari <strong>tekstur</strong> adalah ....',
+        options: [
+          'Ukuran panjang dan lebar sebuah bingkai foto',
+          'Sifat atau keadaan permukaan suatu benda saat diraba maupun dilihat (seperti kasar atau halus)',
+          'Suara alat musik yang dimainkan bersama-sama',
+          'Campuran dua warna primer menjadi warna sekunder'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Panjang dan lebar bingkai berkaitan dengan ukuran atau dimensi bidang.',
+          'Benar! Tekstur menunjukkan nilai raba dan tampilan permukaan suatu benda (kasar, halus, licin, dll.).',
+          'Salah. Suara alat musik merupakan unsur seni musik, bukan seni rupa.',
+          'Salah. Campuran warna disebut pencampuran warna, bukan tekstur.'
+        ]
+      },
+      {
+        id: 10,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang cara merasakan tekstur nyata.',
+        theory: 'Tekstur nyata adalah tekstur yang keadaan permukaannya benar-benar sama antara yang dilihat mata dan yang dirasakan saat disentuh/diraba langsung oleh kulit jari tangan.',
+        question: 'Cara paling tepat untuk merasakan <strong>tekstur nyata</strong> pada suatu benda adalah dengan ....',
+        options: [
+          'Mendengarkan bunyi benda tersebut dari jarak jauh',
+          'Meraba atau menyentuh permukaan benda secara langsung menggunakan jari tangan',
+          'Mencium aroma benda tersebut sambil menutup mata',
+          'Melihat bayangan benda di bawah sinar lampu'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Telinga adalah indra pendengaran, tidak dapat merasakan kasar halusnya permukaan benda.',
+          'Benar! Tekstur nyata dapat dirasakan langsung melalui indra peraba (kulit jari tangan) saat menyentuh benda.',
+          'Salah. Hidung berfungsi mencium bau, bukan meraba tekstur permukaan.',
+          'Salah. Bayangan hanya menunjukkan bentuk luar benda, bukan nilai raba permukaannya.'
+        ]
+      },
+      {
+        id: 11,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang teknik membuat tekstur semu.',
+        theory: 'Tekstur semu dibuat di atas permukaan datar (kertas) agar tampak seolah-olah kasar atau berpola saat dilihat. Tekniknya antara lain: teknik arsir (garis-garis), teknik titik (pointilis), dan teknik gosok (frottage).',
+        stimulus: ART_SVG.teknikTeksturSemu,
+        question: 'Perhatikan ketiga kotak contoh pada gambar di atas! Teknik menggambar garis-garis sejajar atau menyilang untuk menimbulkan kesan tekstur semu disebut ....',
+        options: [
+          'Teknik arsir',
+          'Teknik gunting tempel',
+          'Teknik melipat kertas (origami)',
+          'Teknik mencelup kain'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Teknik arsir menggunakan goresan garis sejajar maupun menyilang untuk menciptakan kesan gelap terang dan tekstur semu.',
+          'Salah. Gunting tempel (kolase/mozaik) menempelkan potongan bahan nyata.',
+          'Salah. Melipat kertas membentuk bangun tiga dimensi dari kertas.',
+          'Salah. Mencelup kain adalah teknik pewarnaan tekstil seperti jumputan.'
+        ]
+      },
+      {
+        id: 12,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang contoh benda bertekstur kasar.',
+        theory: 'Contoh benda bertekstur kasar di sekitar kita adalah kulit salak, kulit durian, batang kayu pohon, batu karang, dan kertas amplas. Sedangkan kaca, keramik, dan kertas HVS bertekstur halus/licin.',
+        stimulus: ART_SVG.bendaKasarHalus,
+        question: 'Dari benda-benda pada ilustrasi di atas dan sekitar kita, manakah kelompok benda yang memiliki <strong>tekstur kasar</strong> saat diraba?',
+        options: [
+          'Kaca cermin, kertas HVS, dan lantai keramik',
+          'Kulit salak, batu karang, dan batang kulit kayu pohon',
+          'Plastik sampul buku, layar ponsel, dan piring porselen',
+          'Balon karet halus, kaca jendela, dan kertas minyak'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Kaca cermin, kertas HVS, dan lantai keramik memiliki permukaan yang rata dan licin/halus.',
+          'Benar! Kulit salak bersisik tajam, batu karang berpori tajam, dan kulit kayu bergelombang sehingga terasa kasar.',
+          'Salah. Layar ponsel dan piring porselen terasa licin saat diraba.',
+          'Salah. Kaca jendela dan kertas minyak memiliki permukaan yang licin.'
+        ]
+      },
+      {
+        id: 13,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang fungsi tekstur pada gambar cerita.',
+        theory: 'Fungsi tekstur pada gambar cerita adalah memberikan kesan hidup, nyata, memperkuat karakter permukaan objek (seperti batang kayu yang kasar atau bulu kelinci yang lembut), sehingga gambar lebih menarik.',
+        question: 'Apa fungsi utama pemberian <strong>tekstur</strong> pada gambar cerita?',
+        options: [
+          'Membuat kertas gambar cepat sobek dan kotor',
+          'Memberi kesan hidup, nyata, dan menunjukkan karakter permukaan benda pada gambar',
+          'Menghilangkan bentuk tokoh utama agar tidak terlihat',
+          'Mengganti fungsi pensil penghapus saat salah menggambar'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Tekstur justru memperindah karya seni rupa jika diterapkan dengan rapi.',
+          'Benar! Tekstur membantu membedakan permukaan benda (misalnya batu, kayu, rumput) sehingga gambar tampak lebih hidup.',
+          'Salah. Tekstur memperjelas karakter objek, bukan menghilangkannya.',
+          'Salah. Tekstur adalah unsur seni rupa, bukan alat penghapus.'
+        ]
+      },
+      {
+        id: 14,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang teknik pewarnaan yang halus dan gradasi.',
+        theory: 'Teknik gradasi adalah teknik mewarnai dengan memadukan dua atau lebih tingkatan warna (dari warna tua/gelap ke warna muda/terang) secara halus sehingga perpindahan warnanya menyatu lembut.',
+        stimulus: ART_SVG.gradasiWarna,
+        question: 'Teknik mewarnai dengan memadukan warna dari tua (gelap) ke muda (terang) secara lembut tanpa garis batas yang kasar seperti gambar di atas disebut teknik ....',
+        options: [
+          'Gradasi warna',
+          'Blok warna tunggal',
+          'Menjiplak pola',
+          'Menggunting siluet'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Gradasi memadukan transisi warna gelap ke terang secara halus sehingga gambar tampak bervolume dan indah.',
+          'Salah. Blok warna tunggal hanya memakai satu warna rata tanpa perubahan gelap-terang.',
+          'Salah. Menjiplak adalah meniru bentuk garis dari gambar lain.',
+          'Salah. Siluet adalah bentuk bayangan hitam satu warna.'
+        ]
+      },
+      {
+        id: 15,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang alat untuk membuat tekstur semu.',
+        theory: 'Alat gambar yang digunakan untuk membuat tekstur semu di atas kertas antara lain pensil, krayon, pensil warna, spidol, dan pena/drawing pen.',
+        question: 'Alat gambar berikut yang biasa digunakan untuk membuat <strong>tekstur semu</strong> (seperti arsiran, titik, atau gosokan) di atas kertas adalah ....',
+        options: [
+          'Gunting besi, lem kayu, dan penggaris logam',
+          'Pensil, krayon, pensil warna, dan spidol',
+          'Biji kacang hijau, pasir pantai, dan daun kering',
+          'Kuas cat tembok besar dan ember air'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Gunting dan lem digunakan untuk teknik tempel (tekstur nyata), bukan menggambar tekstur semu.',
+          'Benar! Pensil, krayon, pensil warna, dan spidol dapat digoreskan untuk membuat arsir, titik, maupun gosokan tekstur semu.',
+          'Salah. Biji-bijian, pasir, dan daun kering adalah bahan alami untuk membuat tekstur nyata.',
+          'Salah. Kuas cat tembok terlalu besar untuk detail tekstur gambar di buku gambar.'
+        ]
+      },
+
+      // ==================== ISIAN SINGKAT (16 - 25) ====================
+      {
+        id: 16,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menuliskan tentang syarat cerita pada gambar agar mudah dipahami.',
+        theory: 'Agar gambar cerita mudah dipahami orang lain, alur dan isi ceritanya harus jelas, runtut, dan sesuai dengan tema yang dipilih.',
+        question: 'Agar gambar cerita mudah dipahami oleh orang yang melihatnya, alur dan isi cerita pada gambar harus dibuat secara <strong>...</strong> (jelas / runtut).',
+        acceptedAnswers: ['jelas', 'runtut', 'jelas dan runtut', 'sesuai tema', 'berurutan', 'teratur'],
+        sampleAnswer: 'jelas dan runtut',
+        explanation: 'Cerita pada gambar harus jelas (adegan dan ekspresi tokoh mudah dikenali) serta runtut/sesuai tema agar pesan tersampaikan dengan baik.'
+      },
+      {
+        id: 17,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menuliskan tentang susunan objek agar terlihat rapi.',
+        theory: 'Susunan atau tata letak objek-objek gambar pada bidang kertas agar terlihat rapi, harmonis, dan seimbang disebut komposisi.',
+        question: 'Susunan atau tata letak objek-objek pada bidang gambar agar terlihat rapi, harmonis, dan enak dipandang disebut <strong>...</strong>',
+        acceptedAnswers: ['komposisi', 'komposisi seimbang', 'tata letak'],
+        sampleAnswer: 'komposisi (komposisi seimbang)',
+        explanation: 'Komposisi adalah cara menyusun dan mengatur objek gambar di atas bidang kertas agar tampak rapi dan seimbang.'
+      },
+      {
+        id: 18,
+        type: 'isian',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang tekstur yang hanya bisa dilihat.',
+        theory: 'Tekstur semu (tekstur maya) adalah tekstur yang terlihat seolah-olah kasar atau berpola oleh mata, tetapi saat diraba permukaannya tetap rata dan halus.',
+        question: 'Jenis tekstur yang hanya dapat dilihat kesannya oleh mata, namun saat diraba permukaannya tetap terasa rata atau halus disebut tekstur <strong>...</strong>',
+        acceptedAnswers: ['semu', 'tekstur semu', 'maya', 'tekstur maya'],
+        sampleAnswer: 'semu (tekstur semu)',
+        explanation: 'Tekstur semu hanya tampak secara visual (misalnya gambar kulit kayu di kertas), tetapi jika disentuh tetap rata seperti kertas.'
+      },
+      {
+        id: 19,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menuliskan tentang jenis garis sketsa agar mudah diperbaiki.',
+        theory: 'Saat membuat sketsa awal dengan pensil, kita harus menggunakan garis tipis (tipis-tipis) agar mudah dihapus dan diperbaiki tanpa merusak atau mengotori kertas.',
+        question: 'Saat membuat sketsa awal gambar cerita menggunakan pensil, sebaiknya kita menggambar dengan jenis garis yang <strong>...</strong> agar mudah dihapus dan diperbaiki.',
+        acceptedAnswers: ['tipis', 'garis tipis', 'tipis-tipis', 'halus', 'lembut'],
+        sampleAnswer: 'tipis (garis tipis)',
+        explanation: 'Garis sketsa yang tipis tidak meninggalkan bekas dalam pada kertas sehingga sangat mudah dihapus apabila terjadi kesalahan bentuk.'
+      },
+      {
+        id: 20,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menuliskan tentang sebutan lain latar belakang.',
+        theory: 'Dalam istilah seni rupa, bagian paling belakang pada gambar pemandangan atau gambar cerita (seperti langit, gunung jauh, atau awan) disebut latar belakang atau background.',
+        question: 'Dalam istilah seni rupa, sebutan lain untuk bagian <strong>latar belakang</strong> pada sebuah gambar adalah <strong>...</strong>',
+        acceptedAnswers: ['background', 'back ground', 'latar jauh'],
+        sampleAnswer: 'background',
+        explanation: 'Latar belakang disebut juga <em>background</em>, sedangkan ruang depan disebut <em>foreground</em>.'
+      },
+      {
+        id: 21,
+        type: 'isian',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang rasa permukaan kayu saat diraba.',
+        theory: 'Permukaan kulit batang kayu pohon memiliki alur, serat, dan tonjolan tidak rata sehingga terasa kasar saat diraba tangan.',
+        question: 'Ketika kita menyentuh dan meraba permukaan kulit batang kayu pohon secara langsung, permukaannya akan terasa <strong>...</strong>',
+        acceptedAnswers: ['kasar', 'tidak rata', 'kasar dan tidak rata'],
+        sampleAnswer: 'kasar',
+        explanation: 'Kulit batang kayu memiliki serat dan lekukan alami yang bertekstur kasar.'
+      },
+      {
+        id: 22,
+        type: 'isian',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang teknik menggambar banyak titik untuk tekstur.',
+        theory: 'Teknik menggambar dengan menyusun banyak titik-titik kecil secara rapat maupun renggang untuk membentuk gelap terang dan tekstur semu disebut teknik pointilis (titik).',
+        question: 'Teknik menggambar dengan cara membuat kumpulan banyak titik untuk membentuk kesan tekstur semu disebut teknik <strong>...</strong>',
+        acceptedAnswers: ['pointilis', 'titik', 'titik-titik', 'teknik titik', 'teknik pointilis'],
+        sampleAnswer: 'pointilis (teknik titik)',
+        explanation: 'Teknik pointilis memanfaatkan kerapatan titik-titik untuk menciptakan kesan permukaan kasar, bayangan, atau tekstur benda.'
+      },
+      {
+        id: 23,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menuliskan tentang alat utama menggambar cerita.',
+        theory: 'Alat utama yang digunakan untuk membuat rancangan/sketsa gambar cerita di atas kertas adalah pensil (beserta kertas gambar dan penghapus).',
+        question: 'Alat tulis utama yang paling penting digunakan untuk membuat sketsa awal saat menggambar cerita di atas kertas adalah <strong>...</strong>',
+        acceptedAnswers: ['pensil', 'pensil gambar', 'pensil dan kertas', 'kertas dan pensil'],
+        sampleAnswer: 'pensil',
+        explanation: 'Pensil merupakan alat utama menggambar sketsa karena goresannya dapat diatur ketebalannya dan mudah dihapus jika salah.'
+      },
+      {
+        id: 24,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menuliskan tentang manfaat komposisi seimbang.',
+        theory: 'Manfaat komposisi seimbang adalah membuat hasil gambar tampak rapi, harmonis, proporsional, tidak berat sebelah, dan indah/nyaman dipandang.',
+        question: 'Salah satu manfaat menerapkan <strong>komposisi seimbang</strong> pada gambar cerita adalah agar gambar terlihat rapi, harmonis, dan <strong>...</strong> dipandang.',
+        acceptedAnswers: ['indah', 'nyaman', 'enak', 'menarik', 'bagus', 'serasi'],
+        sampleAnswer: 'indah / nyaman / enak dipandang',
+        explanation: 'Komposisi seimbang menjaga keharmonisan tata letak sehingga gambar tampak rapi, indah, dan nyaman dipandang mata.'
+      },
+      {
+        id: 25,
+        type: 'isian',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang cara menempel bahan membuat tekstur nyata.',
+        theory: 'Untuk membuat karya bertekstur nyata (seperti kolase dari biji-bijian, pasir, atau daun kering), bahan-bahan tersebut ditempelkan ke kertas menggunakan lem.',
+        question: 'Agar bahan-bahan alami seperti pasir, biji-bijian, atau daun kering dapat menempel kuat saat membuat karya tekstur nyata, kita merekatkannya menggunakan <strong>...</strong>',
+        acceptedAnswers: ['lem', 'perekat', 'lem kertas', 'lem kayu', 'mengelem'],
+        sampleAnswer: 'lem',
+        explanation: 'Bahan pembuat tekstur nyata direkatkan di atas bidang gambar menggunakan lem (perekat) agar tidak mudah lepas.'
+      },
+
+      // ==================== ESAI / URAIAN (26 - 30) ====================
+      {
+        id: 26,
+        type: 'esai',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menjelaskan tentang menggambar cerita.',
+        theory: 'Menggambar cerita adalah perpaduan antara seni gambar dan kisah/peristiwa yang menampilkan tokoh, latar tempat, dan kejadian sehingga pesan cerita mudah dipahami pembaca.',
+        stimulus: ART_SVG.temaTolongMenolong,
+        question: 'Jelaskan dengan bahasamu sendiri, apa yang dimaksud dengan <strong>menggambar cerita</strong> dan sebutkan 2 contoh tema gambar cerita yang kamu ketahui!',
+        modelAnswer: 'Menggambar cerita adalah kegiatan membuat gambar yang menceritakan suatu peristiwa atau kisah tertentu sehingga orang yang melihatnya dapat memahami isi cerita dari gambar tersebut. Contoh tema gambar cerita antara lain: tolong-menolong di sekolah, kerja bakti membersihkan lingkungan, atau berlibur bersama keluarga.',
+        rubric: [
+          'Menjelaskan pengertian menggambar cerita sebagai gambar yang menceritakan suatu peristiwa, kejadian, atau kisah.',
+          'Menyebutkan tujuan/fungsi bahwa gambar tersebut dapat dipahami isi ceritanya oleh orang yang melihat.',
+          'Memberikan minimal 2 contoh tema gambar cerita yang relevan (misalnya: tolong-menolong, lingkungan sekolah, keluarga, hewan, atau kegiatan sehari-hari).'
+        ]
+      },
+      {
+        id: 27,
+        type: 'esai',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menuliskan tentang langkah-langkah membuat gambar cerita dari awal sampai akhir.',
+        theory: 'Urutan pembuatan gambar cerita yang sistematis dimulai dari ide (tema), rancangan kasar (sketsa tipis), memperjelas garis (outline), hingga penyelesaian akhir (pewarnaan dan tekstur).',
+        stimulus: ART_SVG.langkahMenggambar,
+        question: 'Tuliskan secara berurutan <strong>4 langkah membuat gambar cerita</strong> dari awal sampai akhir!',
+        modelAnswer: 'Langkah-langkah membuat gambar cerita dari awal sampai akhir adalah: (1) Menentukan tema atau ide cerita, (2) Membuat sketsa gambar menggunakan garis pensil yang tipis, (3) Menebalkan dan merapikan garis sketsa yang sudah benar serta menghapus garis yang tidak perlu, dan (4) Mewarnai gambar dengan rapi serta menambahkan tekstur.',
+        rubric: [
+          'Langkah 1: Menentukan tema atau gagasan/ide cerita terlebih dahulu.',
+          'Langkah 2: Membuat sketsa gambar menggunakan pensil dengan garis tipis.',
+          'Langkah 3: Menebalkan dan merapikan garis gambar (serta menghapus garis sketsa yang salah).',
+          'Langkah 4: Mewarnai gambar hingga selesai (boleh ditambah pemberian tekstur/detail).'
+        ]
+      },
+      {
+        id: 28,
+        type: 'esai',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menuliskan tentang pentingnya komposisi dalam menggambar cerita.',
+        theory: 'Komposisi mengatur ukuran, jarak, dan keseimbangan letak tokoh utama dengan latar belakang agar tidak berat sebelah atau menumpuk di satu sudut.',
+        stimulus: ART_SVG.komposisiSeimbang,
+        question: 'Mengapa <strong>komposisi (tata letak)</strong> sangat penting diperhatikan saat kita menggambar cerita? Jelaskan!',
+        modelAnswer: 'Komposisi sangat penting dalam menggambar cerita karena dapat mengatur susunan objek agar terlihat rapi, seimbang, dan tidak berat sebelah. Dengan komposisi yang baik, tokoh utama akan terlihat jelas sebagai pusat perhatian dan cerita pada gambar mudah dipahami serta nyaman dipandang.',
+        rubric: [
+          'Menyebutkan bahwa komposisi membuat susunan gambar terlihat rapi, seimbang, dan tidak berat sebelah.',
+          'Menjelaskan bahwa komposisi membantu menonjolkan tokoh utama / objek penting agar tidak terlalu kecil di sudut.',
+          'Menyebutkan dampak positif bahwa pesan cerita menjadi jelas dan gambar indah/nyaman dipandang.'
+        ]
+      },
+      {
+        id: 29,
+        type: 'esai',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang tekstur nyata dan tekstur semu beserta contohnya.',
+        theory: 'Tekstur nyata memiliki nilai raba yang sama antara penglihatan dan sentuhan tangan, sedangkan tekstur semu hanya tampak bertekstur saat dilihat mata tetapi terasa rata/halus saat diraba.',
+        stimulus: ART_SVG.bendaKasarHalus,
+        question: 'Jelaskan perbedaan antara <strong>tekstur nyata</strong> dan <strong>tekstur semu</strong>, lalu tuliskan masing-masing 2 contohnya!',
+        modelAnswer: 'Tekstur nyata adalah tekstur permukaan benda yang sama antara yang dilihat mata dan yang dirasakan saat diraba langsung dengan tangan, contohnya kulit salak, batu karang, dan batang kayu. Sedangkan tekstur semu adalah tekstur yang hanya terlihat seolah-olah kasar atau berpola oleh mata, tetapi saat diraba terasa rata/halus, contohnya gambar batu bata di kertas dan lukisan kulit pohon.',
+        rubric: [
+          'Menjelaskan pengertian tekstur nyata (permukaan asli yang dapat dirasakan langsung oleh indra peraba/tangan).',
+          'Memberikan minimal 2 contoh benda bertekstur nyata (seperti kulit salak, kayu, amplas, batu, kaca).',
+          'Menjelaskan pengertian tekstur semu (hanya tampak bertekstur saat dilihat mata, tetapi tetap rata/halus saat diraba).',
+          'Memberikan minimal 2 contoh tekstur semu (seperti gambar kayu, gambar batu, foto kain, atau arsiran di atas kertas).'
+        ]
+      },
+      {
+        id: 30,
+        type: 'esai',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang cara tekstur semu pada gambar pohon.',
+        theory: 'Pada gambar pohon, tekstur semu kulit kayu dibuat menggunakan goresan garis lengkung/vertikal tidak beraturan (teknik arsir), sedangkan daun rimbun dibuat dengan teknik titik-titik (pointilis) atau lengkungan kecil.',
+        stimulus: ART_SVG.teksturPohon,
+        question: 'Perhatikan gambar pohon di atas! Bagaimana cara membuat <strong>tekstur semu</strong> pada bagian <strong>batang kayu</strong> dan <strong>daun pohon</strong> agar terlihat nyata?',
+        modelAnswer: 'Cara membuat tekstur semu pada gambar pohon yaitu: pada bagian batang kayu kita menggambar garis-garis lengkung atau garis memanjang yang tidak beraturan menggunakan pensil/spidol (teknik arsir) untuk meniru serat kulit kayu yang kasar. Sedangkan pada bagian daun pohon kita dapat menggunakan teknik titik-titik (pointilis) atau lengkungan kecil berulang dengan gradasi warna hijau tua dan hijau muda.',
+        rubric: [
+          'Menjelaskan cara membuat tekstur batang kayu menggunakan garis-garis lengkung, garis vertikal/memanjang, atau teknik arsir menyerupai kulit kayu.',
+          'Menjelaskan cara membuat tekstur daun pohon menggunakan teknik titik-titik (pointilis), goresan lengkung kecil, atau paduan warna hijau tua-muda.',
+          'Menyebutkan alat gambar yang digunakan (seperti pensil, krayon, pensil warna, atau spidol).'
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 3. BANK SOAL VARIASI UNTUK MODE SIMULASI UJIAN (30 SOAL BARU, INDIKATOR SAMA)
+     *************************************************************************/
+    const EXAM_QUESTIONS = [
+      // PG 1-15 (Variasi baru dengan indikator & struktur identik)
+      {
+        id: 1,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menunjukkan arti menggambar cerita.',
+        theory: 'Menggambar cerita adalah karya seni rupa dua dimensi yang menampilkan adegan peristiwa untuk menyampaikan sebuah cerita secara visual.',
+        question: 'Rani menggambar suasana saat ia dan adiknya memberi makan kucing di halaman rumah sehingga ibunya langsung tahu kejadian tersebut. Kegiatan Rani disebut ....',
+        options: [
+          'Menggambar bentuk kubus',
+          'Menggambar cerita',
+          'Membuat patung tanah liat',
+          'Melipat kertas warna'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Menggambar kubus adalah latihan menggambar bangun ruang geometris.',
+          'Benar! Gambar Rani menyampaikan peristiwa/kisah nyata yang dapat dipahami orang lain.',
+          'Salah. Patung tanah liat adalah karya seni tiga dimensi.',
+          'Salah. Melipat kertas warna disebut seni melipat (origami).'
+        ]
+      },
+      {
+        id: 2,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menunjukkan tentang tema untuk menggambar cerita.',
+        theory: 'Tema menjadi pedoman utama dalam menentukan tokoh, latar tempat, dan benda-benda pendukung pada gambar cerita.',
+        stimulus: ART_SVG.temaTolongMenolong,
+        question: 'Jika kamu ingin menggambar cerita bertema <strong>"Menjaga Kebersihan Lingkungan Sekolah"</strong>, objek apa saja yang paling cocok digambar?',
+        options: [
+          'Nelayan yang sedang menjaring ikan di tengah laut lepas',
+          'Siswa yang sedang menyapu halaman, membuang sampah ke tempatnya, dan menyiram tanaman',
+          'Astronot yang sedang berjalan di permukaan bulan',
+          'Singa dan jerapah yang berlari di padang rumput Afrika'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Nelayan di laut sesuai untuk tema pekerjaan atau kehidupan pesisir.',
+          'Benar! Aktivitas menyapu dan membuang sampah di sekolah sangat sesuai dengan tema kebersihan sekolah.',
+          'Salah. Astronot di bulan sesuai untuk tema luar angkasa.',
+          'Salah. Hewan liar di padang rumput sesuai untuk tema kehidupan satwa.'
+        ]
+      },
+      {
+        id: 3,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menunjukkan tentang langkah dalam mengambil gambar cerita.',
+        theory: 'Setelah sketsa tipis selesai dan bentuknya sudah tepat, langkah berikutnya adalah menebalkan garis utama sebelum diberi warna.',
+        stimulus: ART_SVG.langkahMenggambar,
+        question: 'Perhatikan bagan tahapan menggambar cerita di atas! Setelah membuat sketsa tipis dengan pensil dan bentuknya sudah rapi, langkah ketiga adalah ....',
+        options: [
+          'Menebalkan garis gambar yang sudah benar dan menghapus garis bantu yang tidak perlu',
+          'Merobek kertas gambar menjadi potongan kecil',
+          'Mencari ide tema baru dari awal lagi',
+          'Menyimpan pensil warna tanpa mewarnai gambar'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Menebalkan garis memperjelas bentuk tokoh dan latar sebelum masuk ke tahap pewarnaan.',
+          'Salah. Kertas gambar harus dijaga tetap bersih dan utuh.',
+          'Salah. Tema sudah ditentukan pada langkah pertama.',
+          'Salah. Tahap akhir setelah menebalkan garis adalah mewarnai gambar.'
+        ]
+      },
+      {
+        id: 4,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menunjukkan tentang tokoh utama dalam menggambar cerita.',
+        theory: 'Tokoh utama harus dibuat menonjol melalui ukuran yang lebih proporsional besar, posisi strategis, serta ekspresi wajah yang jelas.',
+        stimulus: ART_SVG.tokohUtama,
+        question: 'Mengapa tokoh utama dalam sebuah gambar cerita sebaiknya digambar dengan ukuran yang lebih besar dan jelas dibandingkan benda-benda di kejauhan?',
+        options: [
+          'Supaya kertas gambar cepat habis dipakai',
+          'Agar menjadi pusat perhatian sehingga pengamat langsung mengenali pelaku utama cerita',
+          'Karena pensil warna hanya bisa dipakai untuk gambar yang besar',
+          'Supaya latar belakang tidak perlu digambar sama sekali'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Tujuan utamanya adalah kejelasan visual, bukan menghabiskan kertas.',
+          'Benar! Ukuran yang besar dan jelas membuat mata pengamat langsung tertuju pada tokoh utama cerita.',
+          'Salah. Pensil warna dapat digunakan untuk bidang besar maupun kecil.',
+          'Salah. Latar belakang tetap perlu digambar untuk menjelaskan tempat kejadian cerita.'
+        ]
+      },
+      {
+        id: 5,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menunjukkan tentang komposisi pada seimbang.',
+        theory: 'Komposisi seimbang menciptakan keharmonisan visual antara sisi kiri dan kanan bidang gambar.',
+        stimulus: ART_SVG.komposisiSeimbang,
+        question: 'Edo menggambar sebuah gunung di tengah, pohon kelapa di sebelah kiri, dan pondok kecil di sebelah kanan dengan ukuran serasi. Susunan gambar Edo menerapkan prinsip ....',
+        options: [
+          'Komposisi seimbang',
+          'Komposisi menumpuk di sudut',
+          'Tekstur kasar buatan',
+          'Garis sketsa putus-putus'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Penempatan objek yang terbagi merata di kiri, tengah, dan kanan menghasilkan komposisi seimbang.',
+          'Salah. Gambar Edo tersebar merata, tidak menumpuk di satu sudut.',
+          'Salah. Soal membahas susunan tata letak objek, bukan permukaan raba.',
+          'Salah. Garis sketsa adalah tahap awal menggambar, bukan prinsip tata letak.'
+        ]
+      },
+      {
+        id: 6,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menunjukkan tentang akibat objek yang terlalu kecil di sudut kertas.',
+        theory: 'Ukuran objek yang terlalu kecil dibanding luas kertas membuat banyak ruang kosong terbuang sia-sia.',
+        stimulus: ART_SVG.objekSudutKecil,
+        question: 'Sinta menggambar tokoh kelinci sebesar ujung jari di pojok kanan bawah buku gambar ukuran A4. Akibat yang terjadi pada gambar Sinta adalah ....',
+        options: [
+          'Gambar kelinci tampak memenuhi seluruh halaman',
+          'Sebagian besar kertas tampak kosong melompong dan tokoh kelinci sulit terlihat',
+          'Komposisi gambar menjadi sangat penuh sesak',
+          'Warna langit menjadi terlalu gelap'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Ukuran sebesar ujung jari sangat kecil dibanding kertas A4.',
+          'Benar! Ruang kosong di kertas menjadi terlalu luas dan tokoh utama kurang menonjol.',
+          'Salah. Gambar justru sangat sepi dan kosong.',
+          'Salah. Ukuran objek tidak memengaruhi gelap terangnya warna langit.'
+        ]
+      },
+      {
+        id: 7,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menunjukkan tentang dampak penempatan objek yang salah pada gambar, jika terlalu kecil disudut kertas.',
+        theory: 'Penempatan yang salah di sudut kertas merusak keseimbangan bidang gambar dan mengurangi keindahan karya.',
+        question: 'Jika semua tokoh cerita ditempatkan terlalu kecil di satu sudut kertas saja, maka dampak terhadap keindahan gambar adalah ....',
+        options: [
+          'Gambar tampak berat sebelah, tidak harmonis, dan kurang menarik dilihat',
+          'Gambar menjadi sangat seimbang antara sisi kiri dan kanan',
+          'Cerita pada gambar menjadi semakin mudah dibaca dari jauh',
+          'Seluruh bidang kertas terisi dengan proporsional'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Penumpukan objek kecil di satu sudut menyebabkan ketimpangan visual (berat sebelah).',
+          'Salah. Sisi yang berlawanan menjadi kosong sehingga tidak seimbang.',
+          'Salah. Objek yang terlalu kecil di pojok sulit diamati dari jauh.',
+          'Salah. Bidang kertas tidak terisi secara proporsional.'
+        ]
+      },
+      {
+        id: 8,
+        type: 'pg',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menunjukkan tentang ciri ruang depan pada gambar cerita.',
+        theory: 'Dalam perspektif sederhana anak SD, benda di ruang depan (dekat) digambar besar dan jelas, sedangkan benda di belakang (jauh) digambar kecil.',
+        stimulus: ART_SVG.ruangDepan,
+        question: 'Dalam menggambar pemandangan jalan desa, pohon yang letaknya berada di <strong>ruang depan</strong> (paling dekat dengan kita) harus digambar ....',
+        options: [
+          'Lebih kecil daripada gunung yang ada di kejauhan',
+          'Lebih besar, tinggi, dan detail daun serta batangnya terlihat jelas',
+          'Sangat samar seperti titik kecil di ujung jalan',
+          'Melayang di atas awan biru'
+        ],
+        correctIndex: 1,
+        optionReasons: [
+          'Salah. Benda yang dekat tidak boleh lebih kecil daripada gunung yang jauh.',
+          'Benar! Objek di ruang depan digambar lebih besar dan memiliki detail lebih lengkap.',
+          'Salah. Objek samar di ujung jalan adalah ciri ruang jauh/latar belakang.',
+          'Salah. Pohon tumbuh di tanah pada bagian bawah bidang gambar.'
+        ]
+      },
+      {
+        id: 9,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang pengertian tekstur.',
+        theory: 'Tekstur adalah unsur seni rupa yang menunjukkan keadaan permukaan suatu benda, baik kasar, halus, licin, maupun berpori.',
+        question: 'Saat kita membedakan permukaan kapas yang lembut dengan permukaan batu bata yang kasar, kita sedang mengamati unsur seni rupa yang disebut ....',
+        options: [
+          'Tekstur',
+          'Garis lurus',
+          'Sudut lancip',
+          'Irama lagu'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Sifat permukaan benda seperti lembut, halus, atau kasar disebut tekstur.',
+          'Salah. Garis lurus adalah goresan memanjang antara dua titik.',
+          'Salah. Sudut lancip adalah istilah geometri/matematika.',
+          'Salah. Irama lagu termasuk unsur seni musik.'
+        ]
+      },
+      {
+        id: 10,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang cara merasakan tekstur nyata.',
+        theory: 'Indra peraba pada kulit tangan berfungsi merasakan secara langsung tekstur nyata suatu benda.',
+        question: 'Beni menutup matanya lalu menyentuh permukaan kulit buah durian dan permukaan cangkir keramik dengan telapak tangannya. Kegiatan Beni membuktikan bahwa tekstur nyata dapat dirasakan dengan ....',
+        options: [
+          'Indra peraba (kulit tangan)',
+          'Indra pendengaran (telinga)',
+          'Indra penciuman (hidung)',
+          'Indra pengecap (lidah)'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Kulit tangan sebagai indra peraba dapat langsung merasakan kasar dan halusnya tekstur nyata.',
+          'Salah. Telinga hanya menangkap bunyi.',
+          'Salah. Hidung mencium bau durian, bukan merasakan kasar halusnya permukaan.',
+          'Salah. Lidah mengecap rasa makanan.'
+        ]
+      },
+      {
+        id: 11,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang teknik membuat tekstur semu.',
+        theory: 'Teknik frottage adalah teknik membuat tekstur semu dengan meletakkan kertas di atas benda bertekstur (seperti daun berurat atau uang koin) lalu menggosoknya dengan pensil/krayon.',
+        stimulus: ART_SVG.teknikTeksturSemu,
+        question: 'Dina meletakkan selembar kertas di atas permukaan daun yang berurat menonjol, lalu menggosok bagian atas kertas dengan krayon hingga muncul pola urat daun. Teknik tekstur semu ini disebut teknik ....',
+        options: [
+          'Gosok (frottage)',
+          'Potong tempel',
+          'Lipat dan gunting',
+          'Anyaman bambu'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Menggosok krayon/pensil di atas kertas yang dialasi benda bertekstur disebut teknik gosok (frottage).',
+          'Salah. Potong tempel menempelkan potongan kertas/bahan.',
+          'Salah. Lipat dan gunting tidak menghasilkan jejak tekstur gosokan.',
+          'Salah. Anyaman adalah menyilangkan bilah bambu atau kertas.'
+        ]
+      },
+      {
+        id: 12,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang contoh benda bertekstur kasar.',
+        theory: 'Kertas amplas, kulit kayu, batu karang, dan kulit salak memiliki tonjolan permukaan sehingga terasa kasar.',
+        stimulus: ART_SVG.bendaKasarHalus,
+        question: 'Benda berikut ini yang sering dipakai tukang kayu untuk menghaluskan papan dan memiliki permukaan <strong>bertekstur kasar</strong> adalah ....',
+        options: [
+          'Kertas amplas',
+          'Kertas HVS putih',
+          'Kaca bening',
+          'Plastik mika licin'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Kertas amplas dilapisi butiran pasir kasar untuk menggosok permukaan kayu.',
+          'Salah. Kertas HVS memiliki permukaan yang halus.',
+          'Salah. Kaca bening bertekstur sangat licin dan halus.',
+          'Salah. Plastik mika bertekstur licin.'
+        ]
+      },
+      {
+        id: 13,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang fungsi tekstur pada gambar cerita.',
+        theory: 'Pemberian tekstur membantu membedakan sifat benda pada gambar (misalnya awan lembut, batu keras kasar, rumput rimbun) sehingga gambar tampak realistis dan hidup.',
+        question: 'Pada gambar cerita tentang petualangan di hutan, pelukis memberi garis-garis kasar pada batang pohon dan bintik-bintik lembut pada bulu kelinci. Fungsi pemberian tekstur tersebut adalah ....',
+        options: [
+          'Memperjelas karakter permukaan benda sehingga gambar terasa lebih hidup dan nyata',
+          'Membuat batang pohon dan bulu kelinci terlihat sama persis',
+          'Menutupi seluruh gambar dengan warna hitam pekat',
+          'Mengurangi keindahan gambar cerita'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Tekstur membedakan sifat permukaan tiap benda sehingga gambar tampak lebih hidup dan menarik.',
+          'Salah. Tekstur justru membedakan karakter batang kayu yang kasar dengan bulu kelinci yang lembut.',
+          'Salah. Tekstur memperkaya detail visual, bukan menutupinya dengan warna hitam.',
+          'Salah. Tekstur menambah nilai keindahan karya gambar.'
+        ]
+      },
+      {
+        id: 14,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang teknik pewarnaan yang halus dan gradasi.',
+        theory: 'Memadukan krayon warna merah tua, oranye, dan kuning secara lembut pada gambar matahari terbenam merupakan penerapan teknik gradasi.',
+        stimulus: ART_SVG.gradasiWarna,
+        question: 'Agar gambar buah apel terlihat bulat dan menyala indah, Budi mewarnai bagian pinggir dengan merah tua lalu membaurkannya secara halus ke arah tengah dengan merah muda dan kuning. Teknik Budi disebut ....',
+        options: [
+          'Gradasi warna',
+          'Arsir silang hitam putih',
+          'Menempel biji-bijian',
+          'Menggaris dengan penggaris'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Membaurkan warna gelap ke terang secara halus pada objek buah menciptakan efek gradasi yang indah.',
+          'Salah. Budi menggunakan paduan warna cerah, bukan arsir hitam putih.',
+          'Salah. Soal menjelaskan teknik pewarnaan, bukan menempel biji.',
+          'Salah. Buah apel berbentuk lengkung dan diwarnai dengan teknik gradasi.'
+        ]
+      },
+      {
+        id: 15,
+        type: 'pg',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menunjukkan tentang alat untuk membuat tekstur semu.',
+        theory: 'Krayon, pensil warna, pensil grafit, dan spidol adalah alat utama menggambar tekstur semu di buku gambar.',
+        question: 'Jika kamu ingin membuat tekstur semu dengan teknik gosok (frottage) di atas permukaan koin logam, alat mewarnai yang paling mudah digunakan adalah ....',
+        options: [
+          'Pensil atau krayon',
+          'Lem cair dan gunting',
+          'Air putih dan kapas',
+          'Penggaris plastik bening'
+        ],
+        correctIndex: 0,
+        optionReasons: [
+          'Benar! Pensil atau krayon yang digosokkan mendatar di atas kertas akan memunculkan cetakan tekstur koin dengan jelas.',
+          'Salah. Lem cair dan gunting bukan alat penggosok tekstur.',
+          'Salah. Air putih tidak dapat memunculkan pola koin pada kertas.',
+          'Salah. Penggaris plastik tidak meninggalkan pigmen warna.'
+        ]
+      },
+
+      // Isian 16-25 (Variasi baru)
+      {
+        id: 16,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menuliskan tentang syarat cerita pada gambar agar mudah dipahami.',
+        theory: 'Gambar cerita yang baik memiliki alur yang jelas, runtut, dan sesuai tema agar pembaca langsung mengerti.',
+        question: 'Syarat utama isi cerita pada gambar agar tidak membingungkan dan mudah dipahami pengamat adalah ceritanya harus <strong>...</strong> (jelas / runtut).',
+        acceptedAnswers: ['jelas', 'runtut', 'jelas dan runtut', 'sesuai tema', 'berurutan'],
+        sampleAnswer: 'jelas dan runtut',
+        explanation: 'Alur gambar yang jelas dan runtut memudahkan siapa pun memahami pesan cerita tanpa salah tafsir.'
+      },
+      {
+        id: 17,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menuliskan tentang susunan objek agar terlihat rapi.',
+        theory: 'Komposisi mengatur letak setiap elemen gambar agar tersusun rapi dan proporsional.',
+        question: 'Agar gambar pemandangan atau gambar cerita terlihat rapi dan tidak berantakan, kita harus mengatur <strong>...</strong> (susunan objek) dengan baik.',
+        acceptedAnswers: ['komposisi', 'komposisi seimbang', 'tata letak'],
+        sampleAnswer: 'komposisi',
+        explanation: 'Komposisi adalah susunan atau tata letak objek-objek dalam bidang gambar.'
+      },
+      {
+        id: 18,
+        type: 'isian',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang tekstur yang hanya bisa dilihat.',
+        theory: 'Tekstur semu hanya memberikan kesan permukaan melalui penglihatan, sedangkan saat diraba tetap datar.',
+        question: 'Lukisan dinding batu bata di atas kertas gambar terasa licin saat disentuh, tetapi terlihat kasar saat dipandang. Tekstur seperti ini disebut tekstur <strong>...</strong>',
+        acceptedAnswers: ['semu', 'tekstur semu', 'maya', 'tekstur maya'],
+        sampleAnswer: 'semu',
+        explanation: 'Tekstur semu hanya dapat dilihat kesannya secara visual, tetapi tidak terasa kasar saat diraba.'
+      },
+      {
+        id: 19,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menuliskan tentang jenis garis sketsa agar mudah diperbaiki.',
+        theory: 'Sketsa dibuat dengan garis tipis agar mudah dihapus bila bentuk belum pas.',
+        question: 'Ketika membuat sketsa awal tokoh cerita, jangan menekan pensil terlalu keras, melainkan gunakan garis <strong>...</strong> agar mudah diperbaiki.',
+        acceptedAnswers: ['tipis', 'garis tipis', 'tipis-tipis', 'halus'],
+        sampleAnswer: 'tipis',
+        explanation: 'Garis tipis mudah dihapus bersih sehingga kertas tidak kotor atau lecek.'
+      },
+      {
+        id: 20,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menuliskan tentang sebutan lain latar belakang.',
+        theory: 'Latar belakang dalam bahasa Inggris disebut background.',
+        question: 'Bagian gambar yang berada paling jauh di belakang tokoh utama (seperti gunung atau langit) disebut latar belakang atau <strong>...</strong>',
+        acceptedAnswers: ['background', 'back ground'],
+        sampleAnswer: 'background',
+        explanation: 'Background adalah sebutan lain untuk latar belakang gambar.'
+      },
+      {
+        id: 21,
+        type: 'isian',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang rasa permukaan kayu saat diraba.',
+        theory: 'Kulit kayu pohon yang belum diamplas bertekstur kasar.',
+        question: 'Permukaan batang kayu pohon yang belum diamplas akan terasa <strong>...</strong> saat diraba dengan telapak tangan.',
+        acceptedAnswers: ['kasar', 'tidak rata'],
+        sampleAnswer: 'kasar',
+        explanation: 'Batang kayu memiliki serat dan lekukan kulit pohon yang bertekstur kasar.'
+      },
+      {
+        id: 22,
+        type: 'isian',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang teknik menggambar banyak titik untuk tekstur.',
+        theory: 'Teknik pointilis menggunakan kumpulan titik-titik untuk menciptakan kesan tekstur dan gelap terang.',
+        question: 'Membuat titik-titik rapat menggunakan spidol atau pena untuk menimbulkan kesan tekstur pasir pada gambar disebut teknik <strong>...</strong>',
+        acceptedAnswers: ['pointilis', 'titik', 'titik-titik', 'teknik titik', 'teknik pointilis'],
+        sampleAnswer: 'pointilis (teknik titik)',
+        explanation: 'Teknik pointilis (titik-titik) menghasilkan kesan permukaan berbintik seperti pasir atau daun.'
+      },
+      {
+        id: 23,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menuliskan tentang alat utama menggambar cerita.',
+        theory: 'Pensil adalah alat gambar utama untuk merancang sketsa sebelum diwarnai.',
+        question: 'Alat utama yang wajib disiapkan di atas meja untuk menggambar sketsa cerita pada buku gambar adalah <strong>...</strong>',
+        acceptedAnswers: ['pensil', 'pensil gambar', 'pensil dan penghapus'],
+        sampleAnswer: 'pensil',
+        explanation: 'Pensil digunakan sebagai alat utama membuat sketsa gambar cerita.'
+      },
+      {
+        id: 24,
+        type: 'isian',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menuliskan tentang manfaat komposisi seimbang.',
+        theory: 'Komposisi seimbang menjadikan hasil karya rapi, proporsional, dan enak dilihat.',
+        question: 'Manfaat mengatur ukuran dan letak benda secara seimbang pada gambar adalah supaya gambar terlihat rapi, serasi, dan <strong>...</strong> dilihat.',
+        acceptedAnswers: ['indah', 'nyaman', 'enak', 'menarik', 'bagus'],
+        sampleAnswer: 'indah / nyaman / enak dilihat',
+        explanation: 'Komposisi yang seimbang membuat gambar enak dan nyaman dilihat.'
+      },
+      {
+        id: 25,
+        type: 'isian',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang cara menempel bahan membuat tekstur nyata.',
+        theory: 'Bahan pembuat tekstur nyata ditempelkan menggunakan lem.',
+        question: 'Untuk menempelkan biji jagung, kapas, atau pasir pada kertas saat membuat karya tekstur nyata, kita menggunakan bahan perekat berupa <strong>...</strong>',
+        acceptedAnswers: ['lem', 'perekat', 'lem kayu', 'lem kertas'],
+        sampleAnswer: 'lem',
+        explanation: 'Lem berfungsi merekatkan bahan bertekstur nyata di atas bidang gambar.'
+      },
+
+      // Esai 26-30 (Variasi baru)
+      {
+        id: 26,
+        type: 'esai',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menjelaskan tentang menggambar cerita.',
+        theory: 'Menggambar cerita menyajikan suatu kisah melalui rangkaian tokoh dan latar agar pesan mudah dimengerti.',
+        stimulus: ART_SVG.tokohUtama,
+        question: 'Jelaskan apa arti <strong>menggambar cerita</strong> dan mengapa gambar cerita harus memiliki tokoh serta latar tempat!',
+        modelAnswer: 'Menggambar cerita adalah kegiatan membuat gambar yang menceritakan suatu peristiwa atau kisah tertentu. Gambar cerita harus memiliki tokoh (pelaku cerita) dan latar tempat agar orang yang melihat gambar dapat mengetahui siapa yang sedang beraktivitas dan di mana peristiwa itu terjadi.',
+        rubric: [
+          'Menjelaskan arti menggambar cerita sebagai gambar yang menyampaikan kisah atau peristiwa.',
+          'Menjelaskan peran tokoh sebagai pelaku utama dalam gambar cerita.',
+          'Menjelaskan peran latar tempat agar suasana dan lokasi kejadian mudah dipahami.'
+        ]
+      },
+      {
+        id: 27,
+        type: 'esai',
+        chapter: 1,
+        chapterName: 'Bab 1 • Menggambar Cerita',
+        indicator: 'Murid dapat menuliskan tentang langkah-langkah membuat gambar cerita dari awal sampai akhir.',
+        theory: 'Tahapan membuat gambar cerita: menentukan tema, membuat sketsa tipis, menebalkan garis, dan mewarnai.',
+        stimulus: ART_SVG.langkahMenggambar,
+        question: 'Jika kamu diminta membuat gambar cerita bertema <strong>"Bermain Bersama di Taman"</strong>, tuliskan urutan langkah pengerjaannya dari awal hingga selesai!',
+        modelAnswer: 'Urutan langkah pengerjaannya adalah: (1) Menentukan tema dan tokoh yang akan digambar di taman, (2) Membuat sketsa tipis menggunakan pensil agar mudah diperbaiki, (3) Menebalkan garis gambar yang sudah tepat dan menghapus garis bantu, serta (4) Mewarnai gambar dengan rapi menggunakan krayon atau pensil warna.',
+        rubric: [
+          'Langkah pertama: Menentukan tema/ide dan tokoh cerita.',
+          'Langkah kedua: Membuat sketsa tipis menggunakan pensil.',
+          'Langkah ketiga: Menebalkan dan merapikan garis sketsa.',
+          'Langkah keempat: Mewarnai gambar sampai selesai.'
+        ]
+      },
+      {
+        id: 28,
+        type: 'esai',
+        chapter: 1,
+        chapterName: 'Bab 1 • Komposisi Gambar',
+        indicator: 'Murid dapat menuliskan tentang pentingnya komposisi dalam menggambar cerita.',
+        theory: 'Komposisi yang baik mencegah gambar menumpuk di satu sudut dan membuat pesan cerita tersampaikan.',
+        stimulus: ART_SVG.objekSudutKecil,
+        question: 'Apa yang akan terjadi jika kita menggambar tanpa memperhatikan <strong>komposisi</strong>, dan mengapa komposisi penting dalam menggambar cerita?',
+        modelAnswer: 'Jika menggambar tanpa memperhatikan komposisi, objek gambar bisa menumpuk di satu sudut atau terlalu kecil sehingga gambar tampak berat sebelah dan berantakan. Komposisi sangat penting agar objek tersusun rapi, seimbang, tokoh utama terlihat jelas, dan gambar nyaman dipandang.',
+        rubric: [
+          'Menjelaskan akibat tanpa komposisi (gambar berat sebelah, berantakan, atau terlalu kecil di sudut).',
+          'Menjelaskan pentingnya komposisi agar gambar seimbang, rapi, dan harmonis.',
+          'Menyebutkan manfaat bahwa tokoh utama dan pesan cerita menjadi mudah dipahami.'
+        ]
+      },
+      {
+        id: 29,
+        type: 'esai',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang tekstur nyata dan tekstur semu beserta contohnya.',
+        theory: 'Tekstur nyata dapat diraba langsung permukaannya, sedangkan tekstur semu hanya tampak melalui penglihatan.',
+        stimulus: ART_SVG.teknikTeksturSemu,
+        question: 'Sebutkan pengertian <strong>tekstur nyata</strong> dan <strong>tekstur semu</strong>, serta berikan masing-masing 2 contoh bendanya!',
+        modelAnswer: 'Tekstur nyata adalah tekstur permukaan benda yang benar-benar terasa saat diraba langsung oleh tangan (sama antara dilihat dan diraba), contohnya kulit durian, batu karang, dan kertas amplas. Tekstur semu adalah tekstur yang hanya terlihat seolah-olah kasar oleh mata tetapi terasa halus/rata saat diraba, contohnya gambar kayu di kertas dan motif batu pada keramik licin.',
+        rubric: [
+          'Menjelaskan pengertian tekstur nyata (permukaan asli yang terasa saat disentuh/diraba).',
+          'Memberikan 2 contoh benda bertekstur nyata.',
+          'Menjelaskan pengertian tekstur semu (hanya terlihat bertekstur oleh mata, namun rata saat diraba).',
+          'Memberikan 2 contoh tekstur semu.'
+        ]
+      },
+      {
+        id: 30,
+        type: 'esai',
+        chapter: 2,
+        chapterName: 'Bab 2 • Tekstur & Pewarnaan',
+        indicator: 'Murid dapat menuliskan tentang cara tekstur semu pada gambar pohon.',
+        theory: 'Tekstur semu pada gambar pohon dibuat dengan garis-garis arsir lengkung pada batang kayu serta titik-titik/lengkungan daun.',
+        stimulus: ART_SVG.teksturPohon,
+        question: 'Jelaskan langkah atau cara membuat <strong>tekstur semu</strong> pada gambar pohon agar batang dan daunnya tampak seperti asli!',
+        modelAnswer: 'Untuk membuat tekstur semu pada gambar pohon, pertama warnai batang pohon dengan warna cokelat lalu buat garis-garis lengkung atau memanjang tidak beraturan (teknik arsir) menggunakan pensil/spidol agar tampak seperti kulit kayu kasar. Kedua, pada bagian daun buat kumpulan titik-titik (pointilis) atau lengkungan kecil dengan gradasi warna hijau tua dan hijau muda.',
+        rubric: [
+          'Menjelaskan pembuatan tekstur batang kayu menggunakan garis-garis lengkung/memanjang atau teknik arsir.',
+          'Menjelaskan pembuatan tekstur daun menggunakan titik-titik (pointilis) atau lengkungan kecil berulang.',
+          'Menyebutkan penggunaan paduan warna/alat gambar (pensil, spidol, krayon, atau pensil warna).'
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 4. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+     *************************************************************************/
+    const STORAGE_KEY = 'seni_rupa_kls3_assas_2026_state_v1';
+    const API_KEY_STORAGE = 'seni_rupa_gemini_api_key_v1';
+
+    let appState = {
+      mode: 'practice', // 'practice' | 'exam'
+      practice: {
+        currentIndex: 0,
+        answers: {},     // { [qId]: number | string }
+        checked: {},     // { [qId]: boolean }
+        essayEval: {},   // { [qId]: { score, correctPoints, missingPoints, feedback, selfChecked } }
+        finished: false
+      },
+      exam: {
+        currentIndex: 0,
+        answers: {},
+        checked: {},
+        essayEval: {},
+        finished: false,
+        remainingSeconds: 60 * 60 // 60 menit
+      }
+    };
+
+    let examTimerInterval = null;
+    let chapterChartInstance = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.practice && parsed.exam) {
+            appState = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Gagal memuat state dari localStorage:', e);
+      }
+      updateApiStatusDot();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Gagal menyimpan state:', e);
+      }
+    }
+
+    function getActiveSession() {
+      return appState[appState.mode];
+    }
+
+    function getActiveQuestions() {
+      return appState.mode === 'practice' ? PRACTICE_QUESTIONS : EXAM_QUESTIONS;
+    }
+
+    /*************************************************************************
+     * 5. GEMINI API AUTO-DISCOVERY MODEL TEKS AKTIF (ANTI-404 & ANTI-TTS)
+     *************************************************************************/
+    const MODEL_BLACKLIST = [
+      '-tts', 'tts', 'audio', 'image', 'imagen', 'veo',
+      'embedding', 'aqa', 'robotics', 'computer-use', 'live', 'dialog'
+    ];
+
+    const PREFERRED_MODEL_ORDER = [
+      'gemini-3.5-flash',
+      'gemini-3-flash',
+      'gemini-2.5-flash',
+      'gemini-2.0-flash',
+      'gemini-2.5-flash-lite',
+      'gemini-2.0-flash-lite',
+      'gemini-1.5-flash'
+    ];
+
+    function getCleanApiKey() {
+      const raw = localStorage.getItem(API_KEY_STORAGE) || '';
+      return raw.trim();
+    }
+
+    function updateApiStatusDot() {
+      const dot = document.getElementById('api-status-dot');
+      if (!dot) return;
+      const key = getCleanApiKey();
+      dot.className = key
+        ? 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white'
+        : 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-slate-300 border-2 border-white';
+    }
+
+    async function discoverTextModels(apiKey) {
+      let discovered = [];
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (res.status === 401 || res.status === 403) {
+          throw new Error('API Key tidak valid atau akses ditolak (401/403). Periksa kembali Gemini API Key Anda.');
+        }
+        if (res.ok) {
+          const data = await res.json();
+          const models = Array.isArray(data.models) ? data.models : [];
+          discovered = models
+            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map(m => m.name.replace(/^models\//, ''))
+            .filter(name => {
+              const lower = name.toLowerCase();
+              if (!lower.includes('gemini')) return false;
+              return !MODEL_BLACKLIST.some(bad => lower.includes(bad));
+            });
+        }
+      } catch (err) {
+        if (err.message.includes('401') || err.message.includes('403')) throw err;
+        // Jika endpoint list models diblokir atau lambat, lanjutkan dengan daftar prioritas standar
+      }
+
+      // Gabungkan model terdeteksi + fallback prioritas tanpa duplikat
+      const ordered = [];
+      for (const pref of PREFERRED_MODEL_ORDER) {
+        const match = discovered.find(d => d === pref || d.startsWith(pref + '-'));
+        if (match && !ordered.includes(match)) ordered.push(match);
+        if (!ordered.includes(pref)) ordered.push(pref);
+      }
+      for (const d of discovered) {
+        if (!ordered.includes(d)) ordered.push(d);
+      }
+      return ordered;
+    }
+
+    async function callGeminiWithFallback(promptText, expectJson = false) {
+      const apiKey = getCleanApiKey();
+      if (!apiKey) {
+        throw new Error('NO_API_KEY');
+      }
+
+      const candidates = await discoverTextModels(apiKey);
+      let lastError = 'Gagal terhubung ke layanan Gemini API.';
+
+      for (const modelName of candidates) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const payload = {
+            contents: [{ parts: [{ text: promptText }] }]
+          };
+          if (expectJson) {
+            payload.generationConfig = { responseMimeType: 'application/json' };
+          }
+
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (response.status === 401 || response.status === 403) {
+            throw new Error('API Key tidak valid (401). Silakan periksa kembali kunci pada menu ⚙️.');
+          }
+
+          if (!response.ok) {
+            const errBody = await response.text();
+            lastError = `Model ${modelName} error (${response.status}): ${errBody.slice(0, 120)}`;
+            if ([400, 404, 429, 500, 503].includes(response.status)) {
+              continue; // Coba kandidat model berikutnya
+            }
+            throw new Error(lastError);
+          }
+
+          const data = await response.json();
+          const textOutput = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+          if (!textOutput.trim()) {
+            lastError = `Model ${modelName} mengembalikan respons kosong.`;
+            continue;
+          }
+
+          return { text: textOutput.trim(), model: modelName };
+        } catch (err) {
+          if (err.message.includes('401') || err.message.includes('tidak valid')) {
+            throw err;
+          }
+          if (err instanceof TypeError && err.message.toLowerCase().includes('fetch')) {
+            throw new Error('Koneksi jaringan terblokir (kemungkinan pembatasan sandbox pratinjau atau offline). Unduh index.html untuk menjalankannya secara penuh di browser.');
+          }
+          lastError = err.message;
+        }
+      }
+
+      throw new Error(lastError);
+    }
+
+    /*************************************************************************
+     * 6. RENDER UI SOAL, NAVIGASI & EVALUASI
+     *************************************************************************/
+    function renderAll() {
+      updateHeaderModeUI();
+      renderNavigationGrids();
+      updateProgressStats();
+
+      const session = getActiveSession();
+      if (session.finished) {
+        document.getElementById('quiz-workspace').classList.add('hidden');
+        document.getElementById('results-workspace').classList.remove('hidden');
+        renderResultsPage();
+      } else {
+        document.getElementById('results-workspace').classList.add('hidden');
+        document.getElementById('quiz-workspace').classList.remove('hidden');
+        renderCurrentQuestion();
+      }
+
+      // Render KaTeX jika tersedia
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function updateHeaderModeUI() {
+      const btnPractice = document.getElementById('btn-mode-practice');
+      const btnExam = document.getElementById('btn-mode-exam');
+      const timerBadge = document.getElementById('exam-timer-badge');
+      const modeLabel = document.getElementById('mode-badge-label');
+      const finishText = document.getElementById('btn-finish-text');
+
+      if (appState.mode === 'practice') {
+        btnPractice.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-orange-500 text-white shadow-sm';
+        btnExam.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-orange-600';
+        timerBadge.classList.add('hidden');
+        timerBadge.classList.remove('flex');
+        modeLabel.textContent = 'Mode Latihan';
+        modeLabel.className = 'text-[11px] px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-semibold';
+        finishText.textContent = 'Lihat Rekap Nilai & Analisis';
+        stopExamTimer();
+      } else {
+        btnExam.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm';
+        btnPractice.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-orange-600';
+        timerBadge.classList.remove('hidden');
+        timerBadge.classList.add('flex');
+        modeLabel.textContent = 'Simulasi Ujian';
+        modeLabel.className = 'text-[11px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-semibold';
+        finishText.textContent = 'Kumpulkan & Selesai Ujian';
+        updateTimerDisplay();
+        if (!appState.exam.finished) startExamTimer();
+      }
+    }
+
+    function renderNavigationGrids() {
+      const questions = getActiveQuestions();
+      const session = getActiveSession();
+      const pgGrid = document.getElementById('nav-grid-pg');
+      const isianGrid = document.getElementById('nav-grid-isian');
+      const esaiGrid = document.getElementById('nav-grid-esai');
+
+      pgGrid.innerHTML = '';
+      isianGrid.innerHTML = '';
+      esaiGrid.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const isCurrent = idx === session.currentIndex && !session.finished;
+        const hasAnswer = session.answers[q.id] !== undefined && String(session.answers[q.id]).trim() !== '';
+        const isChecked = !!session.checked[q.id];
+
+        let btnClass = 'bg-slate-100 text-slate-700 hover:bg-orange-100 border border-slate-200';
+
+        if (appState.mode === 'practice' && isChecked) {
+          if (q.type === 'pg') {
+            btnClass = session.answers[q.id] === q.correctIndex
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-rose-500 text-white border-rose-600';
+          } else if (q.type === 'isian') {
+            btnClass = checkIsianCorrect(q, session.answers[q.id])
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-rose-500 text-white border-rose-600';
+          } else if (q.type === 'esai') {
+            const ev = session.essayEval[q.id];
+            btnClass = ev && ev.score >= 60
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-amber-500 text-white border-amber-600';
+          }
+        } else if (hasAnswer) {
+          btnClass = 'bg-amber-400 text-slate-900 border-amber-500 font-bold';
+        }
+
+        if (isCurrent) {
+          btnClass += ' ring-2 ring-orange-500 ring-offset-1 font-bold';
+        }
+
+        const btn = document.createElement('button');
+        btn.className = `h-8 rounded-lg text-xs font-semibold transition flex items-center justify-center ${btnClass}`;
+        btn.textContent = q.id;
+        btn.onclick = () => {
+          session.finished = false;
+          session.currentIndex = idx;
+          saveState();
+          renderAll();
+        };
+
+        if (q.type === 'pg') pgGrid.appendChild(btn);
+        else if (q.type === 'isian') isianGrid.appendChild(btn);
+        else esaiGrid.appendChild(btn);
+      });
+    }
+
+    function updateProgressStats() {
+      const questions = getActiveQuestions();
+      const session = getActiveSession();
+      let answeredCount = 0;
+
+      questions.forEach(q => {
+        const val = session.answers[q.id];
+        if (val !== undefined && String(val).trim() !== '') answeredCount++;
+      });
+
+      document.getElementById('progress-count').textContent = `${answeredCount}/${questions.length}`;
+      document.getElementById('progress-bar-fill').style.width = `${Math.round((answeredCount / questions.length) * 100)}%`;
+    }
+
+    function renderCurrentQuestion() {
+      const questions = getActiveQuestions();
+      const session = getActiveSession();
+      const q = questions[session.currentIndex];
+
+      // Header kartu soal
+      document.getElementById('q-number-badge').textContent = `Soal No. ${q.id} / ${questions.length}`;
+      document.getElementById('q-type-badge').textContent =
+        q.type === 'pg' ? 'Pilihan Ganda' : q.type === 'isian' ? 'Isian Singkat' : 'Uraian / Esai';
+      document.getElementById('q-chapter-badge').textContent = q.chapterName;
+
+      document.getElementById('btn-prev').disabled = session.currentIndex === 0;
+      document.getElementById('btn-next').disabled = session.currentIndex === questions.length - 1;
+
+      // Stimulus visual SVG
+      const stimContainer = document.getElementById('q-stimulus-container');
+      if (q.stimulus) {
+        stimContainer.innerHTML = q.stimulus;
+        stimContainer.classList.remove('hidden');
+      } else {
+        stimContainer.innerHTML = '';
+        stimContainer.classList.add('hidden');
+      }
+
+      // Teks Soal
+      document.getElementById('q-text').innerHTML = q.question;
+
+      // Area Jawaban
+      const answerArea = document.getElementById('q-answer-area');
+      const feedbackArea = document.getElementById('q-feedback-area');
+      const indicatorBox = document.getElementById('q-indicator-theory-box');
+
+      answerArea.innerHTML = '';
+      feedbackArea.innerHTML = '';
+      feedbackArea.classList.add('hidden');
+      // ATURAN KRUSIAL: Sembunyikan indikator sebelum soal dijawab/diperiksa!
+      indicatorBox.classList.add('hidden');
+
+      if (q.type === 'pg') {
+        renderPGInput(q, session, answerArea);
+      } else if (q.type === 'isian') {
+        renderIsianInput(q, session, answerArea);
+      } else {
+        renderEsaiInput(q, session, answerArea);
+      }
+
+      // Jika di Mode Latihan dan soal SUDAH dijawab/diperiksa, tampilkan feedback + indikator & teori
+      if (appState.mode === 'practice' && session.checked[q.id]) {
+        renderPracticeFeedbackAndIndicator(q, session);
+      }
+    }
+
+    /*************************************************************************
+     * 7. RENDER INPUT & LOGIKA TIAP BENTUK SOAL (PG, ISIAN, ESAI)
+     *************************************************************************/
+    function renderPGInput(q, session, container) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const selectedIdx = session.answers[q.id];
+      const isChecked = appState.mode === 'practice' && !!session.checked[q.id];
+
+      q.options.forEach((optText, idx) => {
+        const isSelected = selectedIdx === idx;
+        const isCorrect = idx === q.correctIndex;
+
+        let cardStyle = 'border-slate-200 bg-white hover:border-orange-400 hover:bg-orange-50/40';
+        let badgeStyle = 'bg-slate-100 text-slate-700';
+
+        if (appState.mode === 'practice' && isChecked) {
+          if (isCorrect) {
+            cardStyle = 'border-emerald-500 bg-emerald-50/90';
+            badgeStyle = 'bg-emerald-600 text-white';
+          } else if (isSelected && !isCorrect) {
+            cardStyle = 'border-rose-500 bg-rose-50/90';
+            badgeStyle = 'bg-rose-600 text-white';
+          } else {
+            cardStyle = 'border-slate-200 bg-slate-50/60 opacity-75';
+          }
+        } else if (isSelected) {
+          cardStyle = 'border-orange-500 bg-orange-50 ring-2 ring-orange-200';
+          badgeStyle = 'bg-orange-500 text-white';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 transition flex items-start gap-3 ${cardStyle}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-xl flex items-center justify-center font-display font-bold text-xs shrink-0 mt-0.5 ${badgeStyle}">
+            ${letters[idx]}
+          </span>
+          <span class="text-sm sm:text-base text-slate-800 leading-snug flex-1">${optText}</span>
+          ${appState.mode === 'practice' && isChecked && isCorrect ? '<span class="text-emerald-600 font-bold text-sm">✓</span>' : ''}
+          ${appState.mode === 'practice' && isChecked && isSelected && !isCorrect ? '<span class="text-rose-600 font-bold text-sm">✕</span>' : ''}
+        `;
+
+        btn.onclick = () => {
+          session.answers[q.id] = idx;
+          if (appState.mode === 'practice') {
+            session.checked[q.id] = true;
+          }
+          saveState();
+          renderAll();
+        };
+
+        container.appendChild(btn);
+      });
+    }
+
+    function checkIsianCorrect(q, userRaw) {
+      if (userRaw === undefined || userRaw === null) return false;
+      const cleaned = String(userRaw).toLowerCase().trim().replace(/[.,!?;:()"]/g, '');
+      if (!cleaned) return false;
+      return q.acceptedAnswers.some(ans => {
+        const target = ans.toLowerCase().trim();
+        return cleaned === target || cleaned.includes(target) || (cleaned.length >= 4 && target.includes(cleaned));
+      });
+    }
+
+    function renderIsianInput(q, session, container) {
+      const currentVal = session.answers[q.id] || '';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'space-y-3';
+
+      wrapper.innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="isian-input-${q.id}"
+            type="text"
+            value="${escapeHtml(currentVal)}"
+            placeholder="Ketik jawaban singkatmu di sini..."
+            class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-orange-500 focus:outline-none text-sm sm:text-base font-medium bg-white"
+          />
+          ${appState.mode === 'practice' ? `
+            <button id="btn-check-isian-${q.id}" type="button" class="px-5 py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-sm transition shrink-0">
+              ✓ Periksa Jawaban
+            </button>
+          ` : `
+            <span class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-semibold flex items-center">
+              Tersimpan otomatis
+            </span>
+          `}
+        </div>
+      `;
+
+      container.appendChild(wrapper);
+
+      const inputEl = document.getElementById(`isian-input-${q.id}`);
+      inputEl.addEventListener('input', (e) => {
+        session.answers[q.id] = e.target.value;
+        saveState();
+        renderNavigationGrids();
+        updateProgressStats();
+      });
+
+      if (appState.mode === 'practice') {
+        const submitIsian = () => {
+          if (!inputEl.value.trim()) {
+            showToast('Silakan ketik jawaban singkat terlebih dahulu ya!', 'warning');
+            inputEl.focus();
+            return;
+          }
+          session.answers[q.id] = inputEl.value;
+          session.checked[q.id] = true;
+          saveState();
+          renderAll();
+        };
+
+        document.getElementById(`btn-check-isian-${q.id}`).onclick = submitIsian;
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            submitIsian();
+          }
+        });
+      }
+    }
+
+    function renderEsaiInput(q, session, container) {
+      const currentVal = session.answers[q.id] || '';
+      const symbols = ['×', '÷', '²', '³', '√', '±', '≈', '→', '°', 'Δ', 'π', '•', '—'];
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'space-y-2.5';
+
+      // Bilah tombol simbol cepat
+      const symbolBarHtml = symbols.map(sym => `
+        <button type="button" onclick="insertSymbolToEssay(${q.id}, '${sym}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-800 font-mono text-xs font-bold border border-slate-200 transition">
+          ${sym}
+        </button>
+      `).join('');
+
+      wrapper.innerHTML = `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5">
+          <div class="flex flex-wrap items-center gap-1 mb-2">
+            <span class="text-[11px] font-semibold text-slate-500 mr-1">Simbol Cepat:</span>
+            ${symbolBarHtml}
+          </div>
+          <textarea
+            id="essay-textarea-${q.id}"
+            rows="4"
+            placeholder="Tuliskan penjelasan lengkapmu di sini..."
+            class="w-full p-3 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none text-sm sm:text-base bg-white leading-relaxed"
+          >${escapeHtml(currentVal)}</textarea>
+        </div>
+
+        ${appState.mode === 'practice' ? `
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-ai-eval-${q.id}" type="button" onclick="evaluateSingleEssayWithAI(${q.id})" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+              <span>✨</span>
+              <span>Periksa & Nilai dengan AI</span>
+            </button>
+            <button type="button" onclick="activateSelfAssessment(${q.id})" class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs sm:text-sm transition">
+              📋 Cocokkan Kunci & Nilai Mandiri
+            </button>
+          </div>
+        ` : `
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-800">
+            ℹ️ Jawaban esai ini otomatis tersimpan dan akan dinilai bersama setelah ujian selesai.
+          </div>
+        `}
+      `;
+
+      container.appendChild(wrapper);
+
+      const textareaEl = document.getElementById(`essay-textarea-${q.id}`);
+      textareaEl.addEventListener('input', (e) => {
+        session.answers[q.id] = e.target.value;
+        saveState();
+        renderNavigationGrids();
+        updateProgressStats();
+      });
+    }
+
+    function insertSymbolToEssay(qId, symbol) {
+      const ta = document.getElementById(`essay-textarea-${qId}`);
+      if (!ta) return;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const text = ta.value;
+      ta.value = text.substring(0, start) + symbol + text.substring(end);
+      ta.selectionStart = ta.selectionEnd = start + symbol.length;
+      ta.focus();
+
+      const session = getActiveSession();
+      session.answers[qId] = ta.value;
+      saveState();
+      renderNavigationGrids();
+      updateProgressStats();
+    }
+
+    function renderPracticeFeedbackAndIndicator(q, session) {
+      const feedbackArea = document.getElementById('q-feedback-area');
+      const indicatorBox = document.getElementById('q-indicator-theory-box');
+
+      feedbackArea.classList.remove('hidden');
+      indicatorBox.classList.remove('hidden');
+      document.getElementById('q-indicator-text').textContent = q.indicator;
+      document.getElementById('q-theory-text').textContent = q.theory;
+
+      if (q.type === 'pg') {
+        const selectedIdx = session.answers[q.id];
+        const isCorrect = selectedIdx === q.correctIndex;
+        const letters = ['A', 'B', 'C', 'D'];
+
+        const allOptionsBreakdown = q.options.map((opt, i) => `
+          <div class="p-2.5 rounded-xl border text-xs ${i === q.correctIndex ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-white border-slate-200 text-slate-700'}">
+            <strong>Pilihan ${letters[i]} (${opt}):</strong><br/>
+            <span>${q.optionReasons[i]}</span>
+          </div>
+        `).join('');
+
+        feedbackArea.innerHTML = `
+          <div class="rounded-2xl p-4 border-2 ${isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-rose-50 border-rose-400 text-rose-950'}">
+            <div class="font-display font-bold text-base mb-1 flex items-center gap-2">
+              <span>${isCorrect ? '🎉 Hebat! Jawabanmu Benar!' : '💡 Kurang Tepat, Yuk Pelajari Alasannya!'}</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-3">
+              ${q.optionReasons[selectedIdx]}
+            </p>
+            <button type="button" onclick="toggleBreakdown(${q.id})" class="text-xs font-bold underline decoration-dotted hover:opacity-80">
+              🔍 Lihat Bedah Alasan Semua Pilihan (A, B, C, D)
+            </button>
+            <div id="breakdown-box-${q.id}" class="hidden mt-3 space-y-2">
+              ${allOptionsBreakdown}
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'isian') {
+        const userAns = session.answers[q.id] || '';
+        const isCorrect = checkIsianCorrect(q, userAns);
+
+        feedbackArea.innerHTML = `
+          <div class="rounded-2xl p-4 border-2 ${isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-rose-50 border-rose-400 text-rose-950'}">
+            <div class="font-display font-bold text-base mb-1">
+              ${isCorrect ? '🎉 Tepat Sekali! Jawabanmu Benar!' : '✍️ Hampir Tepat, Perhatikan Kunci Jawabannya:'}
+            </div>
+            <div class="text-xs sm:text-sm space-y-1">
+              <div>Jawaban kamu: <strong>${escapeHtml(userAns)}</strong></div>
+              <div>Kunci jawaban: <strong class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">${q.sampleAnswer}</strong></div>
+              <p class="pt-1 text-slate-700">${q.explanation}</p>
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'esai') {
+        const evalData = session.essayEval[q.id];
+        if (!evalData) return;
+
+        if (evalData.mode === 'ai') {
+          const correctHtml = (evalData.correctPoints || []).map(p => `<li>✅ ${escapeHtml(p)}</li>`).join('');
+          const missingHtml = (evalData.missingPoints || []).map(p => `<li>🔸 ${escapeHtml(p)}</li>`).join('');
+
+          feedbackArea.innerHTML = `
+            <div class="rounded-2xl p-4 bg-indigo-50/80 border-2 border-indigo-300 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="font-display font-bold text-base text-indigo-950 flex items-center gap-1.5">
+                  <span>✨ Hasil Penilaian Semantik Gemini AI</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-indigo-600 text-white font-display font-bold text-sm">
+                  Skor: ${evalData.score}/100
+                </span>
+              </div>
+              <div class="text-xs text-indigo-700">Model aktif: <code>${escapeHtml(evalData.modelUsed || 'gemini-flash')}</code></div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="bg-white p-3 rounded-xl border border-emerald-200">
+                  <div class="font-bold text-emerald-800 mb-1">Poin yang Sudah Tepat:</div>
+                  <ul class="space-y-1 text-slate-700">${correctHtml || '<li>Sudah mencoba menjawab dengan baik.</li>'}</ul>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-amber-200">
+                  <div class="font-bold text-amber-800 mb-1">Konsep yang Perlu Dilengkapi:</div>
+                  <ul class="space-y-1 text-slate-700">${missingHtml || '<li>Semua konsep kunci sudah tercakup!</li>'}</ul>
+                </div>
+              </div>
+
+              <div class="bg-white p-3 rounded-xl border border-indigo-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong class="text-indigo-900">Feedback & Contoh Jawaban Ideal:</strong><br/>
+                ${escapeHtml(evalData.feedback)}
+              </div>
+            </div>
+          `;
+        } else {
+          // Mode Penilaian Mandiri (Self-Assessment Checklist)
+          const checkedRubric = evalData.checkedRubric || [];
+          const rubricHtml = q.rubric.map((item, idx) => `
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-amber-200 cursor-pointer hover:bg-amber-50/50 text-xs sm:text-sm">
+              <input type="checkbox" ${checkedRubric.includes(idx) ? 'checked' : ''} onchange="toggleSelfRubric(${q.id}, ${idx})" class="mt-1 w-4 h-4 accent-orange-500 rounded" />
+              <span class="text-slate-700">${escapeHtml(item)}</span>
+            </label>
+          `).join('');
+
+          feedbackArea.innerHTML = `
+            <div class="rounded-2xl p-4 bg-amber-50/90 border-2 border-amber-300 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-display font-bold text-base text-amber-950">
+                  📋 Penilaian Mandiri (Checklist Konsep Kunci)
+                </div>
+                <span class="px-3 py-1 rounded-full bg-orange-600 text-white font-display font-bold text-sm">
+                  Skor Mandiri: ${evalData.score}/100
+                </span>
+              </div>
+
+              ${evalData.fallbackNotice ? `<div class="text-xs text-rose-700 bg-rose-50 border border-rose-200 p-2 rounded-xl">${escapeHtml(evalData.fallbackNotice)}</div>` : ''}
+
+              <div class="bg-white p-3 rounded-xl border border-amber-200 text-xs sm:text-sm text-slate-700">
+                <strong class="text-amber-900">Contoh Jawaban Model (Referensi):</strong><br/>
+                ${escapeHtml(q.modelAnswer)}
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-xs font-bold text-amber-900">Centang poin konsep yang sudah ada dalam jawabanmu:</p>
+                ${rubricHtml}
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function toggleBreakdown(qId) {
+      const el = document.getElementById(`breakdown-box-${qId}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    /*************************************************************************
+     * 8. EVALUASI ESAI DENGAN GEMINI AI & SELF-ASSESSMENT
+     *************************************************************************/
+    async function evaluateSingleEssayWithAI(qId) {
+      const questions = getActiveQuestions();
+      const session = getActiveSession();
+      const q = questions.find(item => item.id === qId);
+      const userAns = (session.answers[qId] || '').trim();
+
+      if (!userAns) {
+        showToast('Tuliskan jawaban esaimu terlebih dahulu sebelum dinilai!', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById(`btn-ai-eval-${qId}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳</span><span>AI Sedang Menilai...</span>';
+      }
+
+      const prompt = `Kamu adalah guru Seni Rupa Kelas 3 SD yang ramah, teliti, dan mendidik.
+Evaluasi jawaban siswa berdasarkan makna/esensi (penilaian semantik, bukan pencocokan kata persis). Parafrase yang benar mendapat nilai penuh.
+
+Pertanyaan: ${stripHtml(q.question)}
+Jawaban Model Referensi: ${q.modelAnswer}
+Rubrik Konsep Kunci:
+${q.rubric.map((r, i) => `${i + 1}. ${r}`).join('\n')}
+
+Jawaban Siswa: "${userAns}"
+
+Kembalikan HANYA JSON valid dengan struktur persis berikut:
+{
+  "score": 85,
+  "correctPoints": ["poin yang sudah benar dari jawaban siswa"],
+  "missingPoints": ["poin penting yang masih terlewat"],
+  "feedback": "saran yang ramah untuk anak kelas 3 SD beserta contoh jawaban ideal"
+}`;
+
+      try {
+        const res = await callGeminiWithFallback(prompt, true);
+        const parsed = parseJsonSafe(res.text);
+
+        session.checked[qId] = true;
+        session.essayEval[qId] = {
+          mode: 'ai',
+          modelUsed: res.model,
+          score: Math.max(0, Math.min(100, Number(parsed.score) || 0)),
+          correctPoints: Array.isArray(parsed.correctPoints) ? parsed.correctPoints : [],
+          missingPoints: Array.isArray(parsed.missingPoints) ? parsed.missingPoints : [],
+          feedback: parsed.feedback || q.modelAnswer
+        };
+        saveState();
+        renderAll();
+        showToast(`Berhasil dinilai oleh ${res.model}!`, 'success');
+      } catch (err) {
+        const msg = err.message === 'NO_API_KEY'
+          ? 'Gemini API Key belum diatur di ikon ⚙️. Dialihkan ke mode Penilaian Mandiri dengan kunci & rubrik.'
+          : `Gagal terhubung ke Gemini AI (${err.message}). Dialihkan ke mode Penilaian Mandiri.`;
+
+        session.checked[qId] = true;
+        session.essayEval[qId] = {
+          mode: 'self',
+          score: 0,
+          checkedRubric: [],
+          fallbackNotice: msg
+        };
+        saveState();
+        renderAll();
+      }
+    }
+
+    function activateSelfAssessment(qId, notice = '') {
+      const session = getActiveSession();
+      session.checked[qId] = true;
+      if (!session.essayEval[qId] || session.essayEval[qId].mode !== 'self') {
+        session.essayEval[qId] = {
+          mode: 'self',
+          score: 0,
+          checkedRubric: [],
+          fallbackNotice: notice
+        };
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleSelfRubric(qId, rubricIdx) {
+      const questions = getActiveQuestions();
+      const session = getActiveSession();
+      const q = questions.find(item => item.id === qId);
+      const evalObj = session.essayEval[qId];
+      if (!evalObj) return;
+
+      const list = evalObj.checkedRubric || [];
+      const pos = list.indexOf(rubricIdx);
+      if (pos >= 0) list.splice(pos, 1);
+      else list.push(rubricIdx);
+
+      evalObj.checkedRubric = list;
+      evalObj.score = Math.round((list.length / q.rubric.length) * 100);
+      saveState();
+
+      if (session.finished) renderResultsPage();
+      else renderAll();
+    }
+
+    async function evaluateAllExamEssays() {
+      const btn = document.getElementById('btn-batch-ai-eval');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Menilai Semua Esai dengan AI...';
+      }
+
+      const questions = getActiveQuestions().filter(q => q.type === 'esai');
+      for (const q of questions) {
+        await evaluateSingleEssayWithAI(q.id);
+      }
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '✨ Nilai Semua Esai dengan Gemini AI';
+      }
+      renderResultsPage();
+    }
+
+    /*************************************************************************
+     * 9. NAVIGASI MODE, TIMER SIMULASI UJIAN & REKAP HASIL AKHIR
+     *************************************************************************/
+    function switchMode(newMode) {
+      if (appState.mode === newMode) return;
+      appState.mode = newMode;
+      saveState();
+      renderAll();
+      showToast(newMode === 'practice' ? 'Beralih ke Mode Latihan' : 'Beralih ke Mode Simulasi Ujian (60 Menit)', 'info');
+    }
+
+    function prevQuestion() {
+      const session = getActiveSession();
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function nextQuestion() {
+      const questions = getActiveQuestions();
+      const session = getActiveSession();
+      if (session.currentIndex < questions.length - 1) {
+        session.currentIndex++;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function jumpToChapter(chapterNum) {
+      const questions = getActiveQuestions();
+      const session = getActiveSession();
+      const idx = questions.findIndex(q => q.chapter === chapterNum);
+      if (idx >= 0) {
+        session.finished = false;
+        session.currentIndex = idx;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function startExamTimer() {
+      stopExamTimer();
+      examTimerInterval = setInterval(() => {
+        if (appState.mode !== 'exam' || appState.exam.finished) {
+          stopExamTimer();
+          return;
+        }
+        if (appState.exam.remainingSeconds > 0) {
+          appState.exam.remainingSeconds--;
+          updateTimerDisplay();
+          if (appState.exam.remainingSeconds % 5 === 0) saveState();
+        } else {
+          stopExamTimer();
+          showToast('Waktu simulasi ujian 60 menit telah habis!', 'warning');
+          finishSession();
+        }
+      }, 1000);
+    }
+
+    function stopExamTimer() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const secs = Math.max(0, appState.exam.remainingSeconds);
+      const mins = Math.floor(secs / 60);
+      const rem = secs % 60;
+      document.getElementById('exam-timer-text').textContent =
+        `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function finishSession() {
+      const session = getActiveSession();
+      const questions = getActiveQuestions();
+
+      // Tandai semua soal sebagai diperiksa saat melihat hasil akhir
+      questions.forEach(q => {
+        session.checked[q.id] = true;
+        if (q.type === 'esai' && !session.essayEval[q.id]) {
+          session.essayEval[q.id] = {
+            mode: 'self',
+            score: 0,
+            checkedRubric: []
+          };
+        }
+      });
+
+      session.finished = true;
+      stopExamTimer();
+      saveState();
+      renderAll();
+    }
+
+    function backToQuiz() {
+      const session = getActiveSession();
+      session.finished = false;
+      saveState();
+      renderAll();
+    }
+
+    function renderResultsPage() {
+      const questions = getActiveQuestions();
+      const session = getActiveSession();
+
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      let essayScoreSum = 0;
+
+      let bab1Earned = 0, bab1Max = 0;
+      let bab2Earned = 0, bab2Max = 0;
+
+      questions.forEach(q => {
+        let earned = 0;
+        let maxPts = 0;
+
+        if (q.type === 'pg') {
+          maxPts = 2; // 15 * 2 = 30 poin
+          if (session.answers[q.id] === q.correctIndex) {
+            pgCorrect++;
+            earned = 2;
+          }
+        } else if (q.type === 'isian') {
+          maxPts = 3; // 10 * 3 = 30 poin
+          if (checkIsianCorrect(q, session.answers[q.id])) {
+            isianCorrect++;
+            earned = 3;
+          }
+        } else if (q.type === 'esai') {
+          maxPts = 8; // 5 * 8 = 40 poin -> Total = 100 poin
+          const ev = session.essayEval[q.id];
+          const pct = ev ? (ev.score / 100) : 0;
+          essayScoreSum += (ev ? ev.score : 0);
+          earned = pct * 8;
+        }
+
+        if (q.chapter === 1) {
+          bab1Earned += earned;
+          bab1Max += maxPts;
+        } else {
+          bab2Earned += earned;
+          bab2Max += maxPts;
+        }
+      });
+
+      const totalScore = Math.round(bab1Earned + bab2Earned);
+      const avgEssayPct = Math.round(essayScoreSum / 5);
+
+      document.getElementById('result-mode-tag').textContent =
+        appState.mode === 'practice' ? 'Rekap Hasil • Mode Latihan' : 'Rekap Hasil • Mode Simulasi Ujian';
+      document.getElementById('final-score-number').textContent = totalScore;
+      document.getElementById('stat-pg').textContent = `${pgCorrect}/15`;
+      document.getElementById('stat-isian').textContent = `${isianCorrect}/10`;
+      document.getElementById('stat-esai').textContent = `${avgEssayPct}%`;
+
+      const batchAiBtn = document.getElementById('btn-batch-ai-eval');
+      if (getCleanApiKey()) batchAiBtn.classList.remove('hidden');
+      else batchAiBtn.classList.add('hidden');
+
+      const bab1Pct = Math.round((bab1Earned / bab1Max) * 100);
+      const bab2Pct = Math.round((bab2Earned / bab2Max) * 100);
+
+      let recText = '';
+      if (totalScore >= 85) {
+        recText = `Luar biasa! Penguasaanmu pada Bab 1 (${bab1Pct}%) dan Bab 2 (${bab2Pct}%) sudah sangat matang. Pertahankan ketelitianmu dalam mengamati komposisi dan tekstur gambar!`;
+      } else if (totalScore >= 65) {
+        recText = `Bagus sekali! Kamu sudah memahami sebagian besar materi (Bab 1: ${bab1Pct}%, Bab 2: ${bab2Pct}%). Periksa kembali pembahasan soal yang masih keliru di bawah ini untuk memantapkan persiapan ASSAS.`;
+      } else {
+        recText = `Tetap semangat berlatih! Pelajari kembali konsep dasar Menggambar Cerita & Komposisi (Bab 1: ${bab1Pct}%) serta Tekstur Nyata vs Semu (Bab 2: ${bab2Pct}%) pada rincian pembahasan di bawah ini.`;
+      }
+      document.getElementById('study-recommendation').textContent = recText;
+
+      // Render Chart.js
+      const ctx = document.getElementById('chapterChart').getContext('2d');
+      if (chapterChartInstance) chapterChartInstance.destroy();
+      chapterChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Bab 1: Menggambar Cerita', 'Bab 2: Tekstur & Warna'],
+          datasets: [{
+            label: 'Penguasaan (%)',
+            data: [bab1Pct, bab2Pct],
+            backgroundColor: ['#f97316', '#14b8a6'],
+            borderRadius: 10,
+            barThickness: 42
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 100 }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      // Render rincian semua 30 soal beserta indikator & pembahasan
+      const detailList = document.getElementById('results-detail-list');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      detailList.innerHTML = questions.map(q => {
+        let statusBadge = '';
+        let answerSummary = '';
+
+        if (q.type === 'pg') {
+          const uIdx = session.answers[q.id];
+          const ok = uIdx === q.correctIndex;
+          statusBadge = ok
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✅ Benar</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">❌ Salah</span>';
+          answerSummary = `
+            <div class="text-xs text-slate-700 space-y-1">
+              <div>Jawaban kamu: <strong>${uIdx !== undefined ? `${letters[uIdx]}. ${q.options[uIdx]}` : '(Tidak dijawab)'}</strong></div>
+              <div>Kunci benar: <strong class="text-emerald-700">${letters[q.correctIndex]}. ${q.options[q.correctIndex]}</strong></div>
+              <div class="text-slate-600">${q.optionReasons[q.correctIndex]}</div>
+            </div>
+          `;
+        } else if (q.type === 'isian') {
+          const uText = session.answers[q.id] || '';
+          const ok = checkIsianCorrect(q, uText);
+          statusBadge = ok
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✅ Benar</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">❌ Perlu Perbaikan</span>';
+          answerSummary = `
+            <div class="text-xs text-slate-700 space-y-1">
+              <div>Jawaban kamu: <strong>${uText ? escapeHtml(uText) : '(Tidak dijawab)'}</strong></div>
+              <div>Kunci jawaban: <strong class="text-emerald-700">${q.sampleAnswer}</strong></div>
+              <div class="text-slate-600">${q.explanation}</div>
+            </div>
+          `;
+        } else {
+          const ev = session.essayEval[q.id] || { mode: 'self', score: 0, checkedRubric: [] };
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">📝 Skor Esai: ${ev.score}/100</span>`;
+          const uEssay = session.answers[q.id] || '';
+
+          const rubricChecklist = q.rubric.map((r, idx) => `
+            <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+              <input type="checkbox" ${(ev.checkedRubric || []).includes(idx) ? 'checked' : ''} onchange="toggleSelfRubric(${q.id}, ${idx})" class="mt-0.5 accent-orange-500" />
+              <span>${escapeHtml(r)}</span>
+            </label>
+          `).join('');
+
+          answerSummary = `
+            <div class="text-xs text-slate-700 space-y-2">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <strong>Jawaban kamu:</strong> ${uEssay ? escapeHtml(uEssay) : '<em>(Kosong)</em>'}
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <strong class="text-emerald-900">Jawaban Model:</strong> ${escapeHtml(q.modelAnswer)}
+              </div>
+              ${ev.mode === 'ai' ? `
+                <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950">
+                  <strong>Evaluasi AI (${escapeHtml(ev.modelUsed || '')}):</strong> ${escapeHtml(ev.feedback)}
+                </div>
+              ` : `
+                <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
+                  <div class="font-bold text-amber-900">Checklist Konsep Kunci (Nilai Mandiri):</div>
+                  ${rubricChecklist}
+                </div>
+              `}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-white space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-800 text-white font-bold text-xs">No. ${q.id}</span>
+                <span class="text-xs font-semibold text-slate-500">${q.chapterName}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <div class="text-sm font-semibold text-slate-800">${q.question}</div>
+            ${answerSummary}
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-xs text-slate-700">
+              <div><strong class="text-amber-900">Indikator Kisi-Kisi:</strong> ${q.indicator}</div>
+              <div class="mt-0.5"><strong class="text-slate-900">Konsep Teori:</strong> ${q.theory}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /*************************************************************************
+     * 10. PANEL TUTOR AI INTERAKTIF
+     *************************************************************************/
+    function toggleTutorPanel() {
+      const drawer = document.getElementById('tutor-drawer');
+      drawer.classList.toggle('translate-x-full');
+    }
+
+    function askTutorQuick(promptQuestion) {
+      document.getElementById('tutor-input').value = promptQuestion;
+      handleTutorSubmit(new Event('submit'));
+    }
+
+    async function handleTutorSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById('tutor-input');
+      const userQuestion = inputEl.value.trim();
+      if (!userQuestion) return;
+
+      inputEl.value = '';
+      appendTutorMessage('user', userQuestion);
+
+      const questions = getActiveQuestions();
+      const session = getActiveSession();
+      const q = questions[session.currentIndex];
+      const userAnswer = session.answers[q.id];
+
+      const loadingId = appendTutorMessage('ai', '⏳ Tutor AI sedang menyiapkan penjelasan...');
+
+      const contextPrompt = `Kamu adalah Tutor AI Seni Rupa Kelas 3 SD yang ramah, ceria, dan mudah dipahami anak SD.
+Konteks soal yang sedang dikerjakan siswa:
+- Bab: ${q.chapterName}
+- Pertanyaan: ${stripHtml(q.question)}
+- Jawaban siswa saat ini: ${userAnswer !== undefined ? JSON.stringify(userAnswer) : 'Belum dijawab'}
+- Konsep Teori: ${q.theory}
+
+Pertanyaan siswa: "${userQuestion}"
+
+Jawablah dengan bahasa Indonesia yang hangat, jelas, singkat (maksimal 2-3 paragraf pendek), dan beri contoh visual yang dekat dengan dunia anak kelas 3 SD.`;
+
+      try {
+        const res = await callGeminiWithFallback(contextPrompt, false);
+        updateTutorMessage(loadingId, res.text);
+      } catch (err) {
+        const fallbackMsg = err.message === 'NO_API_KEY'
+          ? `Untuk diskusi AI langsung, masukkan Gemini API Key di ikon ⚙️ dulu ya! Namun berdasarkan materi soal ini: ${q.theory}`
+          : `Maaf, koneksi AI sedang terkendala (${err.message}). Sebagai panduan belajar: ${q.theory}`;
+        updateTutorMessage(loadingId, fallbackMsg);
+      }
+    }
+
+    function appendTutorMessage(sender, text) {
+      const box = document.getElementById('tutor-chat-messages');
+      const id = 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+      const div = document.createElement('div');
+      div.id = id;
+      div.className = sender === 'user'
+        ? 'p-3 rounded-2xl bg-indigo-600 text-white ml-6 shadow-xs leading-relaxed'
+        : 'p-3 rounded-2xl bg-white border border-slate-200 text-slate-700 mr-4 shadow-xs leading-relaxed whitespace-pre-line';
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return id;
+    }
+
+    function updateTutorMessage(id, newText) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = newText;
+        const box = document.getElementById('tutor-chat-messages');
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    /*************************************************************************
+     * 11. PENGATURAN GEMINI API KEY, RESET MODAL & COPY/DOWNLOAD HTML
+     *************************************************************************/
+    function openSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      document.getElementById('gemini-api-key-input').value = getCleanApiKey();
+      document.getElementById('api-test-result').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveGeminiApiKey() {
+      const raw = document.getElementById('gemini-api-key-input').value;
+      const cleaned = raw.trim();
+      localStorage.setItem(API_KEY_STORAGE, cleaned);
+      updateApiStatusDot();
+      showToast(cleaned ? 'Gemini API Key berhasil disimpan!' : 'API Key dikosongkan.', 'success');
+      closeSettingsModal();
+    }
+
+    function clearGeminiApiKey() {
+      localStorage.removeItem(API_KEY_STORAGE);
+      document.getElementById('gemini-api-key-input').value = '';
+      document.getElementById('api-test-result').classList.add('hidden');
+      updateApiStatusDot();
+      showToast('Gemini API Key dihapus.', 'info');
+    }
+
+    async function testGeminiConnection() {
+      const raw = document.getElementById('gemini-api-key-input').value;
+      const cleaned = raw.trim();
+      const resultBox = document.getElementById('api-test-result');
+      const btn = document.getElementById('btn-test-api');
+
+      if (!cleaned) {
+        resultBox.className = 'rounded-xl p-3 text-xs bg-rose-50 border border-rose-200 text-rose-800';
+        resultBox.textContent = '⚠️ Silakan masukkan Gemini API Key terlebih dahulu.';
+        resultBox.classList.remove('hidden');
+        return;
+      }
+
+      localStorage.setItem(API_KEY_STORAGE, cleaned);
+      updateApiStatusDot();
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Menguji Koneksi...';
+      resultBox.className = 'rounded-xl p-3 text-xs bg-slate-50 border border-slate-200 text-slate-700';
+      resultBox.textContent = 'Mendeteksi model teks Gemini yang aktif...';
+      resultBox.classList.remove('hidden');
+
+      try {
+        const res = await callGeminiWithFallback('Jawab singkat satu kalimat: Halo, koneksi Seni Rupa siap!', false);
+        resultBox.className = 'rounded-xl p-3 text-xs bg-emerald-50 border border-emerald-200 text-emerald-900';
+        resultBox.innerHTML = `✅ <strong>Koneksi Berhasil!</strong><br/>Model aktif terverifikasi: <code>${escapeHtml(res.model)}</code><br/>Respons: "${escapeHtml(res.text)}"`;
+      } catch (err) {
+        resultBox.className = 'rounded-xl p-3 text-xs bg-rose-50 border border-rose-200 text-rose-800';
+        resultBox.innerHTML = `❌ <strong>Tes Koneksi Gagal:</strong><br/>${escapeHtml(err.message)}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔌 Tes Koneksi API Key';
+      }
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      if (appState.mode === 'practice') {
+        appState.practice = {
+          currentIndex: 0,
+          answers: {},
+          checked: {},
+          essayEval: {},
+          finished: false
+        };
+      } else {
+        appState.exam = {
+          currentIndex: 0,
+          answers: {},
+          checked: {},
+          essayEval: {},
+          finished: false,
+          remainingSeconds: 60 * 60
+        };
+      }
+      saveState();
+      closeResetModal();
+      renderAll();
+      showToast('Progres berhasil direset ke awal!', 'success');
+    }
+
+    function copyFullHTML() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const tempTa = document.createElement('textarea');
+      tempTa.value = fullHtml;
+      tempTa.style.position = 'fixed';
+      tempTa.style.opacity = '0';
+      document.body.appendChild(tempTa);
+      tempTa.select();
+      try {
+        document.execCommand('copy');
+        showToast('Seluruh kode HTML berhasil disalin ke clipboard!', 'success');
+      } catch (err) {
+        showToast('Gagal menyalin otomatis. Gunakan tombol Unduh index.html.', 'warning');
+      }
+      document.body.removeChild(tempTa);
+    }
+
+    function downloadFullHTML() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File index.html berhasil diunduh!', 'success');
+    }
+
+    /*************************************************************************
+     * 12. HELPER UTILITAS
+     *************************************************************************/
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-600 text-white',
+        info: 'bg-slate-800 text-white'
+      };
+      const toast = document.createElement('div');
+      toast.className = `px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-lg animate-fade-slide ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    function parseJsonSafe(rawText) {
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+      return JSON.parse(cleaned);
+    }
+
+    // Inisialisasi aplikasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
